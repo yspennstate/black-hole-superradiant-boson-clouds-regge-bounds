@@ -1,0 +1,746 @@
+\pdfgentounicode=1
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs,longtable,array}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+\hypersetup{
+  pdftitle={Exact Spectral Bounds for Black-Hole Superradiant Boson Clouds, Gravitational-Wave Saturation, Bosenova Thresholds, and Regge-Plane Exclusion},
+  pdfauthor={Yitzchak Shmalo}
+}
+
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Det}{\mathrm{Det}}
+\newcommand{\SR}{\mathrm{SR}}
+\newcommand{\GW}{\mathrm{GW}}
+\newcommand{\BH}{\mathrm{BH}}
+\newcommand{\BN}{\mathrm{BN}}
+\newcommand{\sg}{\mathrm{sg}}
+\newcommand{\irr}{\mathrm{irr}}
+\newcommand{\Pl}{\mathrm{Pl}}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\Schw}{\mathrm{Schw}}
+\newcommand{\flatsp}{\mathrm{flat}}
+\newcommand{\crit}{\mathrm{crit}}
+\newcommand{\sat}{\mathrm{sat}}
+\newcommand{\obs}{\mathrm{obs}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\opt}{\mathrm{opt}}
+
+\title{Exact Spectral Bounds for Black-Hole Superradiant Boson Clouds, Gravitational-Wave Saturation, Bosenova Thresholds, and Regge-Plane Exclusion}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{December 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Ultralight bosonic fields extract rotational energy from spinning Kerr black holes by superradiance, carving exclusion bands across the black-hole Regge plane. We establish five analytical results. First, from Kerr matched asymptotics we derive the exact $2p$ Detweiler polynomial envelope, prove strict unimodality on $(\frac{3}{4}\chi,\frac{9}{10}\chi)$ with extremal peak $3^8/2^{37}$ at $\alpha=3/8$, and benchmark against exact Leaver eigenvalues. Second, within the Herdeiro--Radu conservative test-cloud model, we give the closed-form quadratic Kerr spin-down solution, prove strict area growth $M_{\irr,f}^2/M_i^2 = q x$, and express the known ceiling $f_c^{\max} = (s-1)(2-s)/(3s-2) \approx 9.732\%$ ($s^3-s-2=0$) in Cardano form alongside Herdeiro--Radu--Santos backreacted bounds. Third, for the gauge-dependent flat-space spatial-gradient stress projection alone (distinct from physical $O(\alpha^{14})$ flat-Teukolsky and Schwarzschild emission), we prove $I_0+2I_1'\equiv 0$, alongside hyperbolic decay and drift $\dot{f}_{\GW}$. Fourth and fifth, we prove $I_{\sg}=237/1280$, $I_4=3/(1024\pi)$, the variational Bosenova bound, and Regge exclusion envelopes.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Rotating Kerr black holes \cite{Kerr63} store up to $1 - 1/\sqrt{2} \approx 29.29\%$ of their rest mass in extractable rotational energy, bounded fundamentally by Christodoulou's irreducible mass \cite{Christodoulou70,ChristodoulouRuffini71} and Hawking's area theorem \cite{Hawking71Area}. When a bosonic field of mass $\mu$ scatters off a rotating horizon of angular velocity $\Omega_H$ at frequency $\omega < m\Omega_H$, wave amplification occurs via rotational superradiance \cite{Misner72,BardeenPressTeukolsky72,Teukolsky73,PressTeukolsky73} (and see \cite{TeukolskyPress74}). Because a nonzero boson mass creates a confining gravitational potential well at large radius, superradiant modes become trapped in quasi-bound hydrogenic states---a natural realization of the Press--Teukolsky black-hole bomb \cite{PressTeukolsky72Bomb,DamourDeruelleRuffini76,ZourosEardley79,Detweiler80} whose rigorous finite-energy exponential growth on sub-extremal Kerr spacetimes was proved by Shlapentokh-Rothman \cite{ShlapentokhRothman14} (with earlier black-hole-bomb and time-domain analyses in \cite{CardosoDiasLemosYoshida04,Dolan07,Dolan13} and nonlinear stationary hairy solutions in \cite{HerdeiroRadu14}).
+
+This gravitational-atom instability turns astrophysical black holes into sensitive particle detectors for QCD axions \cite{PecceiQuinn77,Weinberg78Axion,Wilczek78Axion} and ultralight scalar dark matter across twenty orders of magnitude in mass \cite{Arvanitaki10Axiverse,ArvanitakiDubovsky11,Marsh16Axion,HuiOstrikerTremaineWitten17}. The phenomenology of cloud growth, gravitational-wave emission, self-interaction Bosenova collapse, vector superradiance, and binary resonances has been extensively developed in \cite{YoshinoKodama12,YoshinoKodama14,ArvanitakiBaryakhtarHuang15,BritoCardosoPani15CQG} (reviewed in \cite{BritoCardosoPani15Book}, with Cygnus X-1, vector, binary-atom, and self-interaction analyses in \cite{YoshinoKodama15,Arvanitaki17AxionGW,BaryakhtarLasenbyTeo17,EastPretorius17} and \cite{BaumannChiaPorto19,BaumannChiaPortoStout20,SiemonsenEast20,Baryakhtar21SelfInt}). Observational constraints now combine X-ray continuum-fitting and reflection spin measurements of stellar and supermassive black holes \cite{McClintock06GRS,Gou11CygX1,MillerJones21CygX1,Reynolds21Spin}, Event Horizon Telescope bounds on M87* \cite{EHT19M87I,DavoudiaslDenton19}, LIGO--Virgo binary black-hole spin catalogs \cite{Abbott16GW150914,Abbott20GW190412,Abbott20GW190521,NgVitale21}, global Regge-plane fits \cite{Cardoso18Spin,StottMarsh18}, and directed and all-sky continuous gravitational-wave searches \cite{Brito17PRL,Brito17PRD,IsiSunBritoMelatos19,Palomba19} (extended in \cite{SunBritoIsi20,Zhu20Boson,Abbott22O3Boson}).
+
+Building on this literature---where Detweiler's small-$\alpha$ superradiant rate \cite{Detweiler80}, Leaver's continued-fraction method and Dolan's Kerr scalar spectrum \cite{Leaver85,Dolan07}, quasi-adiabatic spin-down trajectories and the Schwarzschild Regge--Wheeler $\alpha^{14}$ emission prefactor \cite{BritoCardosoPani15CQG,BritoCardosoPani15Book}, the conservative test-cloud analytic model and backreacted single-mode extraction bounds \cite{HerdeiroRadu17,HerdeiroRaduSantos22}, flat-space Teukolsky $\alpha^{14}$ and Kerr numerical GW emission \cite{YoshinoKodama14}, Bosenova collapse \cite{YoshinoKodama12,Baryakhtar21SelfInt}, self-gravity frequency drifts \cite{IsiSunBritoMelatos19}, and Regge-plane exclusions \cite{ArvanitakiDubovsky11,Cardoso18Spin,DavoudiaslDenton19} are established---we establish five self-contained analytical theorems with exact rational and algebraic constants:
+\begin{enumerate}
+\item From matched near-far Kerr asymptotics, we derive the exact $2p$ Detweiler polynomial envelope $Q_\chi(x) = x^9(\chi - x)(1 - 2\chi x + x^2)$, prove strict unimodality on $(\frac{3}{4}\chi, \frac{9}{10}\chi)$ via an elementary sum-of-squares monotonicity bound, evaluate the exact extremal peak $3^8/2^{37}$ at $\alpha = 3/8$, and benchmark the analytical spectrum against exact Leaver continued-fraction Kerr eigenvalues (\Cref{thm:detweiler_leaver}).
+\item Within the conservative single-mode Kerr test-cloud model of Herdeiro and Radu \cite{HerdeiroRadu17} ($J - \frac{m}{\mu}M = \mathrm{const}$ terminating on $\chi_f = 2\beta/(1+\beta^2)$), we eliminate the cubic term identically to give the closed-form quadratic final mass ratio $x = M_f/M_i = 2q/(1+\sqrt{1-4p^2q^2})$, prove strict Hawking area growth via the exact identity $M_{\irr,f}^2/M_i^2 = q x > (1+\sqrt{1-\chi_i^2})/2$, and write the Herdeiro--Radu analytic ceiling $f_c^{\max} = (s-1)(2-s)/(3s-2) \approx 9.7320\%$ ($s^3 - s - 2 = 0$, $M_i\omega/m \approx 0.23931$) in explicit Cardano form alongside the backreacted bounds of Herdeiro, Radu, and Santos \cite{HerdeiroRaduSantos22} (\Cref{thm:kerr_trajectory}).
+\item Evaluating the flat-space retarded transverse-traceless Fourier integral of the spatial scalar-gradient stress $\tilde{T}_{ij}=(M_c/\mu^2)\partial_i\psi_{211}\partial_j\psi_{211}$ alone by momentum differentiation, we prove the exact cancellation identity $I_0(s) + 2 I_1'(s) \equiv 0$ for every wavenumber $k > 0$, yielding $P_{\GW}^{\flatsp} \sim \frac{9\pi^2}{655360}(M_c/M)^2\alpha^{16}$ for this non-conserved gauge-dependent projection (whereas both Yoshino--Kodama's flat-space Teukolsky approximation \cite{YoshinoKodama14} and Brito--Cardoso--Pani's Schwarzschild Regge--Wheeler calculation \cite{BritoCardosoPani15CQG} yield the physical leading $O(\alpha^{14})$ luminosity), together with the exact Bernoulli saturation ODE, hyperbolic post-saturation decay, and positive self-gravity frequency drift $\dot{f}_{\GW} > 0$ (\Cref{thm:retarded_gw}).
+\item We evaluate in exact rational form the $2p$ Coulomb self-gravity integral $I_{\sg} = \frac{237}{1280} = 0.18515625$ and quartic overlap $I_4 = \frac{3}{1024\pi}$, and prove the exact saddle-node bifurcation of the radial variational Gross--Pitaevskii / Schr\"odinger--Poisson functional at $R_{\BN} = \frac{1}{2}a_0(1 + \frac{237}{640}M_c^{\BN}/M)^{-1}$, yielding an explicit closed-form variational Bosenova threshold (\Cref{thm:bosenova}).
+\item We prove existence, uniqueness, and monotonicity of the exact Regge-plane spin-exclusion boundary $\chi_{\crit}(M;\mu,\tau_{\BH})$, derive the exact continuous-GW strain amplitude $h_0$, and confront these bounds with published stellar and supermassive black-hole spin observations and aLIGO, Einstein Telescope, and LISA reach (\Cref{thm:regge_exclusion}).
+\end{enumerate}
+
+These five theorems are proved in \Cref{sec:detweiler,sec:trajectory,sec:gw,sec:bosenova,sec:regge}, followed by $75$-digit \texttt{python-flint} ARB interval verifications, exact Leaver continued-fraction computations, direct 2D quadrature, coupled LSODA evolution across twelve vector figures (\Cref{sec:numerics}), and four open problems (\Cref{sec:open}).
+
+\subsection{Kerr spacetime and massive Klein--Gordon conventions}\label{sec:setup}
+
+Throughout \Cref{sec:detweiler,sec:trajectory,sec:gw,sec:bosenova} we work in geometric units $G = c = \hbar = 1$ (restoring physical constants $G, c, \hbar, M_{\Pl}$ explicitly where needed and in \Cref{sec:regge}). On a Kerr spacetime \cite{Kerr63} of mass \leavevmode\phantomsection\label{nt:Mbh}$M > 0$, angular momentum \leavevmode\phantomsection\label{nt:Jbh}$J = \chi M^2$, and dimensionless spin \leavevmode\phantomsection\label{nt:chi}$\chi = a/M \in [0, 1)$ (with spin parameter $a = J/M$ and \leavevmode\phantomsection\label{nt:kap}$\kappa := \sqrt{1 - \chi^2} \in (0, 1]$), the outer and inner event horizons lie at \leavevmode\phantomsection\label{nt:rpm}$r_\pm := M(1 \pm \kappa)$, and the horizon angular velocity is \leavevmode\phantomsection\label{nt:OmH}$\Omega_H := \frac{\chi}{2 r_+} = \frac{\chi}{2M(1+\kappa)}$. A real scalar field \leavevmode\phantomsection\label{nt:Phi}$\Phi$ of mass \leavevmode\phantomsection\label{nt:mu}$\mu > 0$ obeys $(\Box_g - \mu^2)\Phi = 0$, controlled by the gravitational fine-structure coupling \leavevmode\phantomsection\label{nt:alpha}$\alpha := G M \mu / (\hbar c) = M\mu$ and Bohr radius \leavevmode\phantomsection\label{nt:a0}$a_0 := (M\mu^2)^{-1} = M/\alpha^2$. Separating $\Phi = e^{-i\omega t + i m\phi} S_{\ell m}(\theta) R(r)$ in Boyer--Lindquist coordinates $(t, r, \theta, \phi)$ \cite{Teukolsky73,Detweiler80,Dolan07} yields the oblate spheroidal angular equation with separation constant \leavevmode\phantomsection\label{nt:Alm}$A_{\ell m}(c_s^2)$ ($c_s^2 = a^2(\omega^2 - \mu^2)$) and the radial equation
+\begin{equation}\label{eq:kerr_kg_rad}
+\frac{d}{dr}\!\left(\Delta\frac{dR}{dr}\right) + \left[\frac{\bigl((r^2+a^2)\omega - a m\bigr)^2}{\Delta} - \bigl(\mu^2 r^2 + A_{\ell m} + a^2\omega^2 - 2 a m\omega\bigr)\right] R = 0,
+\end{equation}
+where \leavevmode\phantomsection\label{nt:DeltaK}$\Delta := (r - r_+)(r - r_-)$. Quasi-bound states with ingoing boundary condition $R \sim (r-r_+)^{-i P_+}$ at $r \to r_+$ (where \leavevmode\phantomsection\label{nt:Pplus}$P_+ := \frac{2 r_+(\omega - m\Omega_H)}{r_+ - r_-}$) and exponential decay $R \sim r^\nu e^{-\sqrt{\mu^2-\omega^2}\,r}$ as $r \to \infty$ carry complex frequencies \leavevmode\phantomsection\label{nt:omRI}$\omega = \omega_R + i\omega_I$ indexed by radial node number \leavevmode\phantomsection\label{nt:nr}$n_r \in \N_0$, orbital multipole \leavevmode\phantomsection\label{nt:ell}$\ell \ge 1$, azimuthal number \leavevmode\phantomsection\label{nt:maz}$m \in \{1,\dots,\ell\}$, and principal quantum number \leavevmode\phantomsection\label{nt:nbar}$\bar{n} := n_r + \ell + 1$.
+
+\section{Detweiler Polynomial Envelope and Leaver Kerr Spectrum}\label{sec:detweiler}
+
+In the non-relativistic regime $\alpha \ll 1$, matched asymptotic expansion of~\eqref{eq:kerr_kg_rad} between the near-horizon hypergeometric zone and the far-zone Coulomb Whittaker equation \cite{Detweiler80,BritoCardosoPani15Book} gives the imaginary mode frequency $\omega_I$ (governing field amplitude growth $|\Phi| \propto e^{\omega_I t}$ and cloud energy growth rate \leavevmode\phantomsection\label{nt:GamSR}$\Gamma_{\SR} := 2\omega_I$). Define the exact multipolar Detweiler constant
+\begin{equation}\label{eq:C_nr_ell}
+C_{n_r\ell} := \frac{2^{4\ell+1}(2\ell+1+n_r)!}{\bar{n}^{2\ell+4}\,n_r!}\left[\frac{\ell!}{(2\ell)!(2\ell+1)!}\right]^2,
+\end{equation}
+so that for the fastest-growing $2p$ mode ($n_r = 0$, $\ell = m = 1$, $\bar{n} = 2$), $C_{0,1} = 1/48$.
+
+\begin{theorem}[Matched-asymptotic Detweiler rate, exact $2p$ polynomial peak envelope, and extremal bound]\label{thm:detweiler_leaver}
+For massive scalar quasi-bound states of~\eqref{eq:kerr_kg_rad} with $\alpha \ll 1$ and $\chi \in (0, 1)$:
+\begin{enumerate}
+\item \emph{(Exact matched-asymptotic Detweiler growth rate)} Equating the near-horizon ingoing ratio $\mathcal{F}_{\ell m}^{(0)} = i\frac{(\ell!)^2}{(2\ell)!(2\ell+1)!} P_+\prod_{j=1}^\ell(j^2+4P_+^2)$ against the far-zone confluent hypergeometric ratio gives, at leading order in $\alpha$,
+\begin{equation}\label{eq:detweiler_rate}
+M\omega_{I,n_r\ell m}^{\Det}(\alpha,\chi) = C_{n_r\ell}\,\alpha^{4\ell+5}\,(m\chi - 2 r_+\omega_R)\prod_{j=1}^{\ell}\bigl[j^2(1-\chi^2) + (m\chi - 2 r_+\omega_R)^2\bigr],
+\end{equation}
+which is strictly positive on the superradiant window $0 < \omega_R < m\Omega_H$ and implies cloud energy growth rate $M\Gamma_{211} = 2M\omega_{I,211}^{\Det} = \frac{1}{24}\chi\alpha^9 + O(\alpha^{10})$ for the $2p$ mode as $\alpha \to 0^+$.
+\item \emph{(Exact $2p$ polynomial envelope and strict unimodality)} Setting \leavevmode\phantomsection\label{nt:xvar}$x := 2 r_+\mu = 2(1+\kappa)\alpha \in (0, \chi)$ (at leading $\omega_R = \mu$), the $2p$ Detweiler mode rate factors as
+\begin{equation}\label{eq:Q_chi_def}
+M\omega_{I,211}^{\Det}(\alpha,\chi) = \frac{Q_\chi(x)}{48\cdot 2^9(1+\kappa)^9}, \qquad Q_\chi(x) := x^9(\chi - x)\bigl(1 - 2\chi x + x^2\bigr).
+\end{equation}
+For every $\chi \in (0, 1)$, $Q_\chi(x)$ obeys the strict two-sided bound $(1-\chi^2)x^9(\chi-x) < Q_\chi(x) < x^9(\chi-x)$ on $(0,\chi)$ and possesses a \emph{unique} global maximum \leavevmode\phantomsection\label{nt:xmax}$x_{\max}(\chi) = \chi\,u_{\max}(\chi)$ strictly inside $(\frac{3}{4}\chi, \frac{9}{10}\chi)$, where \leavevmode\phantomsection\label{nt:umax}$u_{\max}(\chi)$ is strictly decreasing in $\chi$ and solves the exact rational equation
+\begin{equation}\label{eq:Phi_u_eq}
+\Phi(u) := \frac{3(1-u)^2(4u-3)}{9-10u} = \frac{1-\chi^2}{\chi^2}, \qquad u \in \left(\frac{3}{4}, \frac{9}{10}\right).
+\end{equation}
+\item \emph{(Exact extremal and slow-spin limits)} In the extremal limit $\chi \to 1^-$ ($\kappa \to 0^+$), $x_{\max} \to \frac{3}{4}$, $\alpha_{\max}^{\Det}(1^-) = \frac{3}{8}$, and the Detweiler $2p$ peak converges to the exact rational constant
+\begin{equation}\label{eq:det_extremal_peak}
+\lim_{\chi\to 1^-} \max_\alpha M\omega_{I,211}^{\Det}(\alpha,\chi) = \frac{3^8}{2^{37}} = \frac{6561}{137438953472} \approx 4.77376\times 10^{-8}.
+\end{equation}
+In the slow-spin limit $\chi \to 0^+$, $x_{\max}(\chi)/\chi \to \frac{9}{10}$, $\alpha_{\max}^{\Det}(\chi) \sim \frac{9}{40}\chi$, and $\max_\alpha M\omega_{I,211}^{\Det}(\alpha,\chi) = \frac{3^{17}}{2^{32}\cdot 5^{10}}\chi^{10}\bigl(1 + O(\chi^2)\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~In the far zone ($r \gg M$), setting $k = \sqrt{\mu^2-\omega^2} \approx \alpha\mu/\bar{n}$ and $\zeta = 2kr$, the decaying Whittaker solution of~\eqref{eq:kerr_kg_rad} is $R_{\mathrm{far}}(r) = \zeta^\ell e^{-\zeta/2} U(\ell+1-\nu, 2\ell+2, \zeta)$ with $\nu = M(2\omega^2-\mu^2)/k = \bar{n} + \delta\nu$. Expanding $U(-n_r-\delta\nu, 2\ell+2, \zeta)$ as $\zeta\to 0$ via Gauss's reflection formula gives the ratio of $r^{-\ell-1}$ to $r^\ell$ coefficients as $-(2k)^{-2\ell-1}\frac{(2\ell)!(2\ell+1)!\,n_r!}{(2\ell+1+n_r)!}\delta\nu$. In the near zone ($z_K = (r-r_+)/(r_+-r_-)$), the horizon-ingoing hypergeometric solution $z_K^{-iP_+}(1+z_K)^{iP_+}{}_2F_1(-\ell,\ell+1;1-2iP_+;-z_K)$ has large-$z_K$ decaying-to-growing ratio $(r_+-r_-)^{2\ell+1}\mathcal{F}_{\ell m}^{(0)}$ in $r$. Equating the two overlap ratios, substituting $2k(r_+-r_-) = \frac{4\alpha^2\kappa}{\bar{n}}$ and $2\kappa P_+ = 2r_+\omega - m\chi$, and pulling $\kappa^{2\ell}$ into $\prod_{j=1}^\ell(j^2+4P_+^2)$ yields
+\[
+\delta\nu = i\,\frac{2^{4\ell+1}\alpha^{4\ell+2}}{\bar{n}^{2\ell+1}}\frac{(2\ell+1+n_r)!}{n_r!}\left[\frac{\ell!}{(2\ell)!(2\ell+1)!}\right]^2(m\chi-2r_+\omega)\prod_{j=1}^{\ell}\bigl[j^2(1-\chi^2)+(m\chi-2r_+\omega)^2\bigr].
+\]
+Differentiating the leading Bohr relation $\omega \approx \mu(1 - \frac{\alpha^2}{2\nu^2})$ gives $M\,\delta\omega = \frac{\alpha^3}{\bar{n}^3}\delta\nu$, whose imaginary part is~\eqref{eq:detweiler_rate}.
+
+(2)~For $n_r=0, \ell=m=1, \bar{n}=2$, substituting $\alpha = \frac{x}{2(1+\kappa)}$ and $(1-\chi^2)+(\chi-x)^2 = 1-2\chi x+x^2$ into~\eqref{eq:detweiler_rate} yields~\eqref{eq:Q_chi_def}. Because $(\chi-x)^2 \in (0,\chi^2)$ on $x\in(0,\chi)$, we have $1-\chi^2 < 1-2\chi x+x^2 < 1$, proving the two-sided envelope. Differentiating $Q_\chi(x)$ directly gives the exact factorization
+\[
+Q_\chi'(x) = x^8\Bigl[(9\chi-10x)(1-\chi^2) + 3(\chi-x)^2(3\chi-4x)\Bigr].
+\]
+For $0 < x \le \frac{3}{4}\chi$, both terms in brackets are positive (the first strictly), so $Q_\chi'(x) > 0$; for $\frac{9}{10}\chi \le x < \chi$, both terms are negative (the second strictly), so $Q_\chi'(x) < 0$. Setting $u = x/\chi \in (\frac{3}{4}, \frac{9}{10})$, $Q_\chi'(x) = 0$ is equivalent to~\eqref{eq:Phi_u_eq}, where $\Phi(u) > 0$ rises from $\Phi(\frac{3}{4}^+) = 0$ to $\Phi(\frac{9}{10}^-) = +\infty$. Taking the logarithmic derivative gives
+\[
+\begin{aligned}
+\frac{\Phi'(u)}{\Phi(u)} &= -\frac{2}{1-u} + \frac{4}{4u-3} + \frac{10}{9-10u} \\
+&= \frac{-2(4u-3)(9-10u)+4(1-u)(9-10u)+10(1-u)(4u-3)}{(1-u)(4u-3)(9-10u)}.
+\end{aligned}
+\]
+Writing $t = u - \frac{3}{4} \in (0, \frac{3}{20})$ (so $4u-3 = 4t$, $1-u = \frac{1}{4}-t$, $9-10u = \frac{3}{2}-10t$), the numerator simplifies identically to
+\[
+\frac{3}{2} - 18t + 80t^2 = 80\left(t - \frac{9}{80}\right)^2 + \frac{39}{80} \ge \frac{39}{80} > 0,
+\]
+proving $\Phi'(u) > 0$ strictly on $(\frac{3}{4}, \frac{9}{10})$. Hence~\eqref{eq:Phi_u_eq} has a unique solution $u_{\max}(\chi)$, strictly decreasing in $\chi$ since $(1-\chi^2)/\chi^2$ is strictly decreasing.
+
+(3)~As $\chi\to 1^-$, $(1-\chi^2)/\chi^2 \to 0$ forces $u_{\max} \to \frac{3}{4}$, $x_{\max} \to \frac{3}{4}$, $\alpha_{\max} = \frac{x_{\max}}{2(1+\kappa)} \to \frac{3}{8}$, and $Q_1(\frac{3}{4}) = (\frac{3}{4})^9(\frac{1}{4})^3 = 3^9/2^{24}$, giving $\frac{3^9}{48\cdot 2^9\cdot 2^{24}} = \frac{3^8}{2^{37}}$. As $\chi\to 0^+$, $(1-\chi^2)/\chi^2 \to \infty$ forces $u_{\max} \to \frac{9}{10}$, $\alpha_{\max} \sim \frac{9}{40}\chi$, and $Q_\chi(\frac{9}{10}\chi) \sim (\frac{9}{10})^9(\frac{1}{10})\chi^{10}$, dividing by $48\cdot 4^9 = 3\cdot 2^{22}$ to yield $\frac{3^{17}}{2^{32}\cdot 5^{10}}\chi^{10}$.
+\end{proof}
+
+To quantify relativistic corrections beyond Detweiler's small-$\alpha$ formula, our verification code also implements Leaver's exact continued-fraction method \cite{Leaver85,Dolan07} for~\eqref{eq:kerr_kg_rad} coupled to the tridiagonal spheroidal angular matrix $A_{\ell m}(c_s^2)$. As shown in \Cref{fig:det_leaver,fig:spec_mult}, exact Leaver eigenvalues match~\eqref{eq:detweiler_rate} to $4.85\%$ at $\alpha = 0.10, \chi = 0.90$, recover the relativistic $2p$ fine-structure coefficient $17/128$ at $O(\alpha^4)$ \cite{BaumannChiaPorto19} (empirical $0.1333$ at $\alpha = 0.04, \chi = 0$ versus $17/128 = 0.1328125$), and reproduce Dolan's peak Kerr growth rate $M\omega_{I,211} = 1.504\times 10^{-7}$ at $\alpha = 0.42, \chi = 0.99$ \cite{Dolan07} (roughly $3.15\times$ larger than the leading small-$\alpha$ Detweiler ceiling~\eqref{eq:det_extremal_peak}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig01_detweiler_leaver_rate_envelope.pdf}
+\caption{Exact $2p$ superradiant growth rates and peak-position envelope (\Cref{thm:detweiler_leaver}). (a)~Detweiler rates~\eqref{eq:detweiler_rate} across $\chi\in\{0.5,0.7,0.9,0.99\}$ versus exact Kerr Leaver continued-fraction eigenvalues at $\chi=0.99$ (peaking at $M\omega_I = 1.504\times 10^{-7}$, $\alpha = 0.42$ \cite{Dolan07}). (b)~Unique normalized Detweiler peak $u_{\max}(\chi)=x_{\max}(\chi)/\chi$ strictly decreasing from $9/10$ to $3/4$.}
+\label{fig:det_leaver}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig02_relativistic_spectrum_multipoles.pdf}
+\caption{Relativistic gravitational-atom binding spectrum and multipolar hierarchy (\Cref{thm:detweiler_leaver}). (a)~Exact Leaver $2p$ binding energy $1 - \omega_R/\mu$ at $\chi=0.99$ versus Bohr $\alpha^2/8$ and the $O(\alpha^5)$ fine-plus-hyperfine expansion \cite{BaumannChiaPorto19}. (b)~Detweiler growth rates across $2p, 3p, 3d$, and $4f$ superradiant modes at $\chi=0.99$.}
+\label{fig:spec_mult}
+\end{figure}
+
+\section{Kerr Superradiant Trajectories and the Cardano Mass Ceiling}\label{sec:trajectory}
+
+During quasi-adiabatic growth of a single azimuthal superradiant mode $(m, \mu)$ on a Kerr black hole with initial mass $M_i$, initial spin $\chi_i \in (0, 1)$ (\leavevmode\phantomsection\label{nt:kappai}$\kappa_i := \sqrt{1-\chi_i^2}$), and initial coupling \leavevmode\phantomsection\label{nt:alphai}$\alpha_i := M_i\mu$ satisfying $0 < \alpha_i < m M_i\Omega_H(\chi_i) = \frac{m\chi_i}{2(1+\kappa_i)}$, every extracted boson carries energy $\omega \approx \mu$ and angular momentum $m$, preserving the exact linear invariant \cite{BritoCardosoPani15CQG,EastPretorius17}
+\begin{equation}\label{eq:traj_inv}
+J(t) - \frac{m}{\mu}\,M(t) = J_i - \frac{m}{\mu}\,M_i.
+\end{equation}
+Growth halts when the black hole reaches the superradiance threshold $\mu = m\Omega_H(M_f, \chi_f)$, leaving final mass $M_f$, final spin $\chi_f$, mass ratio \leavevmode\phantomsection\label{nt:xratio}$x := M_f / M_i \in (0, 1)$, and extracted cloud mass fraction \leavevmode\phantomsection\label{nt:fc}$f_c := 1 - x = M_c / M_i$. Set \leavevmode\phantomsection\label{nt:pq}$p := \frac{2\alpha_i}{m} \in \bigl(0, \frac{\chi_i}{1+\kappa_i}\bigr)$ and $q := 1 - \frac{\alpha_i\chi_i}{m} = 1 - \frac{p\chi_i}{2}$, and let \leavevmode\phantomsection\label{nt:Mirr}$M_{\irr}(M,\chi) := M\sqrt{(1+\sqrt{1-\chi^2})/2}$ denote Christodoulou's irreducible mass \cite{Christodoulou70}.
+
+\begin{theorem}[Closed-form Kerr spin-down endpoint, strict area law, and Cardano global ceiling]\label{thm:kerr_trajectory}
+Along the single-mode superradiant trajectory~\eqref{eq:traj_inv} from any initial Kerr state $(M_i,\chi_i)$ inside the superradiant window $0 < p < \leavevmode\phantomsection\label{nt:pmax}p_{\max}(\chi_i) := \frac{\chi_i}{1+\kappa_i}$:
+\begin{enumerate}
+\item \emph{(Exact quadratic reduction and closed-form endpoint)} Eliminating $\chi_f = \frac{2 p x}{1+p^2x^2}$ cancels the cubic term identically, yielding the exact depressed quadratic $p^2 q x^2 - x + q = 0$ with discriminant satisfying $0 < 2pq < \chi_i < 1$ on the entire superradiant window. Its unique physical root gives
+\begin{equation}\label{eq:x_closed}
+x = \frac{M_f}{M_i} = \frac{2q}{1 + \sqrt{1 - 4p^2q^2}}, \qquad f_c = 1 - x, \qquad \chi_f = \frac{2px}{1+p^2x^2}.
+\end{equation}
+\item \emph{(Exact irreducible-mass identity and strict Hawking area increase)} At the saturation endpoint~\eqref{eq:x_closed}, the final irreducible mass obeys the exact algebraic identity
+\begin{equation}\label{eq:mirr_exact}
+\frac{M_{\irr}(M_f, \chi_f)^2}{M_i^2} = q\,x \;>\; \frac{1+\kappa_i}{2} = \frac{M_{\irr}(M_i, \chi_i)^2}{M_i^2},
+\end{equation}
+so the event-horizon area $A_H = 16\pi M_{\irr}^2$ increases strictly along every superradiant spin-down.
+\item \emph{(Exact Cardano global maximum cloud mass fraction)} Maximizing $f_c$ over all $\chi_i \in (0,1)$ and all $p \in (0, p_{\max}(\chi_i))$ achieves its supremum at $\chi_i \to 1^-$ at the unique critical point $p_* = 2 - s$ ($\alpha_i^* = \frac{m}{2}(2-s) \approx 0.23931\,m$), where \leavevmode\phantomsection\label{nt:scard}$s$ is the unique real root of the depressed cubic $s^3 - s - 2 = 0$:
+\begin{equation}\label{eq:cardano_max}
+\begin{aligned}
+s &= \left(1 + \sqrt{\frac{26}{27}}\right)^{1/3} + \left(1 - \sqrt{\frac{26}{27}}\right)^{1/3} \approx 1.5213797068, \\
+f_c^{\max} &= \frac{(s-1)(2-s)}{3s-2} \approx 0.0973203467.
+\end{aligned}
+\end{equation}
+In particular, within the conservative test-cloud model~\eqref{eq:traj_inv}, the single-mode cloud mass fraction obeys $f_c \le f_c^{\max} \approx 9.7320\%$---strictly below Christodoulou's reversible rotational ceiling $1 - 1/\sqrt{2} \approx 29.2893\%$---reproducing in explicit Cardano radical form the analytic extraction ceiling ($0.0973$ at $M_i\omega/m \approx 0.2393$) of Herdeiro and Radu~\cite{HerdeiroRadu17} (see also~\cite{HerdeiroRaduSantos22}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Dividing~\eqref{eq:traj_inv} by $M_i^2$ gives $\chi_f x^2 - \frac{2}{p}x = \chi_i - \frac{2}{p}$, or $\frac{p}{2}\chi_f x^2 - x + q = 0$. At saturation $\mu = m\Omega_H(M_f,\chi_f)$, writing $\beta = 2M_f\mu/m = px \in (0,1)$ gives $\frac{\chi_f}{1+\sqrt{1-\chi_f^2}} = \beta$, whose inverse is $\chi_f = \frac{2\beta}{1+\beta^2} = \frac{2px}{1+p^2x^2}$. Substituting into $\frac{p}{2}\chi_f x^2 - x + q = 0$ and clearing $1+p^2x^2 > 0$ yields $p^2x^3 - x(1+p^2x^2) + q(1+p^2x^2) = p^2qx^2 - x + q = 0$, where $p^2x^3$ cancels identically. On $p\in(0,p_{\max}(\chi_i))$, $q = 1 - \frac{p\chi_i}{2} > \frac{1+\kappa_i}{2} > \frac{1}{2}$, and $2pq = 2p - p^2\chi_i$ is strictly increasing on $(0,1/\chi_i) \supset (0,p_{\max})$ with value $2p_{\max}q_{\max} = \frac{2\chi_i}{1+\kappa_i}\cdot\frac{1+\kappa_i}{2} = \chi_i < 1$. Thus the physical root continuously connected to $x(0)=1$ is~\eqref{eq:x_closed}, and $x < 1 \iff p^2q - 1 + q < 0 \iff 2p < \chi_i(1+p^2) \iff p < p_{\max}(\chi_i)$.
+
+(2)~At $\chi_f = \frac{2\beta}{1+\beta^2}$ ($\beta = px < 1$), we have $\sqrt{1-\chi_f^2} = \frac{1-\beta^2}{1+\beta^2}$ and $1+\sqrt{1-\chi_f^2} = \frac{2}{1+\beta^2}$. Hence $M_{\irr}(M_f,\chi_f)^2/M_i^2 = \frac{x^2}{1+p^2x^2}$. From $p^2qx^2 - x + q = 0$ we have $q(1+p^2x^2) = x$, so $\frac{x^2}{1+p^2x^2} = qx$. Along the trajectory~\eqref{eq:traj_inv}, the first law of black-hole mechanics gives $dM_{\irr} = \frac{M(1+\kappa)}{2\kappa M_{\irr}}(dM - \Omega_H dJ) = \frac{M(1+\kappa)}{2\kappa M_{\irr}}(1 - \frac{m\Omega_H}{\mu})dM > 0$ strictly because $dM < 0$ and $m\Omega_H > \mu$ everywhere prior to saturation, proving~\eqref{eq:mirr_exact}.
+
+(3)~Differentiating $F(p,x;\chi_i) = p^2(1-\frac{p\chi_i}{2})x^2 - x + 1 - \frac{p\chi_i}{2} = 0$ with respect to $\chi_i$ gives $\frac{\partial x}{\partial\chi_i} = \frac{p(1+p^2x^2)}{2(2p^2qx-1)} < 0$ (since $2p^2qx = 1 - \sqrt{1-4p^2q^2} < 1$), so $f_c = 1 - x$ is strictly increasing in $\chi_i$ and achieves its supremum at $\chi_i \to 1^-$ on $p\in(0,1)$. Setting $\chi_i = 1$ ($q = 1 - p/2$), any interior extremum of $x(p)$ obeys $\frac{\partial F}{\partial p} = (2p - \frac{3}{2}p^2)x^2 - \frac{1}{2} = 0$, giving $x^2 = \frac{1}{p(4-3p)}$. Substituting $p^2 x^2 = \frac{p}{4-3p}$ back into $x = (1-\frac{p}{2})(1+p^2x^2)$ gives $x = \frac{(2-p)^2}{4-3p}$. Squaring and equating to $\frac{1}{p(4-3p)}$ yields $p(2-p)^4 = 4 - 3p$. Changing variables to $s = 2 - p \in (1, 2)$ transforms this quintic into
+\[
+s^5 - 2s^4 + 3s - 2 = (s-1)^2\bigl(s^3 - s - 2\bigr) = 0.
+\]
+Since $s\in(1,2)$ excludes the double root $s=1$ and $g(s) = s^3 - s - 2$ has discriminant $-104 < 0$ with $g(1)=-2 < 0 < 4=g(2)$, $s$ is uniquely given by Cardano's formula in~\eqref{eq:cardano_max}, with $x_{\min} = \frac{s^2}{3s-2}$ and $f_c^{\max} = 1 - \frac{s^2}{3s-2} = \frac{(s-1)(2-s)}{3s-2}$.
+\end{proof}
+
+\paragraph{Comparison with backreacted hairy-black-hole bounds.}
+The analytic ceiling $f_c^{\max} \approx 0.0973203$ at $M_i\omega/m \approx 0.23931$ in~\eqref{eq:cardano_max} is the conservative test-cloud extraction maximum of the Herdeiro--Radu analytic model \cite{HerdeiroRadu17} (tabulated as $0.0973$ at $M\omega = 0.2393$ in Table~2 of \cite{HerdeiroRaduSantos22}). Because the trajectory equation~\eqref{eq:x_closed} depends solely on the single dimensionless parameter $p = 2M_i\omega/m$, maximizing over $p$ gives the identical value $0.0973203$ for any fixed ratio $\omega/\mu$. By contrast, the slightly higher single-mode energy-extraction ceilings found by Herdeiro, Radu, and Santos \cite{HerdeiroRaduSantos22}---about $9.9\%$ for scalar clouds (near $M\mu \approx 0.24$) and $10.4\%$ for vector clouds (Table~2 of \cite{HerdeiroRaduSantos22})---arise from full nonlinear gravitational backreaction in numerical stationary hairy black-hole solutions rather than from a frequency shift $\omega < \mu$ within the Kerr test-cloud trajectory.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig03_kerr_trajectory_cardano_ceiling.pdf}
+\caption{Exact Kerr superradiant trajectories and Cardano cloud-mass ceiling in the $\omega=\mu$ test-cloud approximation (\Cref{thm:kerr_trajectory}). (a)~Extracted cloud mass fraction $f_c = 1 - M_f/M_i$ across $\chi_i$, bounded in the $\omega=\mu$ approximation by the Cardano maximum $f_c^{\max} = 9.732\%$ at $\alpha_i^* = 0.2393$ ($m=1$). (b)~Exact constant-invariant spin-down trajectories on the $(\alpha, \chi)$ Regge plane terminating on $\chi_f = 4\alpha_f/(1+4\alpha_f^2)$.}
+\label{fig:kerr_traj}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig04_area_law_extraction_efficiency.pdf}
+\caption{Strict Hawking area growth and extraction efficiency in the $\omega=\mu$ test-cloud approximation (\Cref{thm:kerr_trajectory}). (a)~Exact irreducible-mass increase $M_{\irr,f}/M_{\irr,i} - 1 = \sqrt{2 q x/(1+\kappa_i)} - 1 > 0$ across $\chi_i$. (b)~Single-mode $\omega=\mu$ test-cloud ceiling ($9.73\%$) compared with Christodoulou's reversible rotational energy ceiling ($29.29\%$).}
+\label{fig:area_law}
+\end{figure}
+
+\section{Flat-Space Retarded Fourier Cancellation and GW Saturation}\label{sec:gw}
+
+The normalized non-relativistic $2p$ cloud wavefunction is \leavevmode\phantomsection\label{nt:psi211}$\psi_{211}(\mathbf{r}) := \frac{1}{8\sqrt{\pi} a_0^{5/2}}(x+iy)e^{-r/(2a_0)}$, representing a real scalar cloud of mass $M_c$ via $\Phi(\mathbf{r}, t) = \sqrt{\frac{2 M_c}{\mu^2}}\operatorname{Re}\bigl(\psi_{211}(\mathbf{r})e^{-i\omega t}\bigr)$ (satisfying $\int \frac{1}{2}(\dot{\Phi}^2 + \mu^2\Phi^2)\,d^3r = M_c$ at leading order $\omega \approx \mu$). Its oscillating $e^{-2i\omega t}$ spatial stress-tensor amplitude is $\tilde{T}_{ij}(\mathbf{r}) = \frac{M_c}{\mu^2}\partial_i\psi_{211}(\mathbf{r})\partial_j\psi_{211}(\mathbf{r})$. For monochromatic gravitational waves emitted at frequency $\Omega_{\GW} = 2\omega \approx 2\mu$ with wavevector $\mathbf{k} = \Omega_{\GW}\hat{\mathbf{k}}$ (dimensionless wavenumber \leavevmode\phantomsection\label{nt:Kwave}$K := |\mathbf{k}|a_0 = 2/\alpha$, $s_k := K^2$) and normalized transverse-traceless polarization tensors $e_{ij}^\lambda(\hat{\mathbf{k}})$ ($\lambda\in\{+,\times\}$, $e_{ij}^\lambda k_j = 0$, $e_{ii}^\lambda = 0$, $e_{ij}^\lambda e_{ij}^{\lambda'} = \delta_{\lambda\lambda'}$), Einstein's flat-space retarded luminosity is
+\begin{equation}\label{eq:PGW_retarded}
+P_{\GW}^{\flatsp} = \frac{G\Omega_{\GW}^2}{4\pi}\int_{S^2}\sum_{\lambda=+,\times}\bigl|e_{ij}^\lambda(\hat{\mathbf{k}})\,\hat{T}_{ij}(\mathbf{k})\bigr|^2\,d\Omega_k,
+\qquad
+\hat{T}_{ij}(\mathbf{k}) := \int_{\R^3} e^{-i\mathbf{k}\cdot\mathbf{r}}\,\tilde{T}_{ij}(\mathbf{r})\,d^3r.
+\end{equation}
+Define the three radial Fourier integrals at $a_0 = 1$ ($s_k = K^2 > 0$):
+\begin{equation}\label{eq:I012_def}
+I_0(s_k) := \frac{8\pi}{(1+s_k)^2}, \qquad
+I_1(s_k) := \frac{4\pi}{1+s_k}, \qquad
+I_2(s_k) := \frac{4\pi\arctan\sqrt{s_k}}{\sqrt{s_k}},
+\end{equation}
+corresponding to $\int_{\R^3} r^{-p} e^{-i\mathbf{k}\cdot\mathbf{r} - r}\,d^3r$ for $p = 0, 1, 2$, respectively.
+
+\begin{theorem}[Exact flat-space retarded cancellation, Bernoulli saturation, and frequency drift]\label{thm:retarded_gw}
+For the $2p$ bosonic cloud $\psi_{211}$:
+\begin{enumerate}
+\item \emph{(Exact cancellation for the flat-space spatial-gradient TT projection)} With complex polarization vector \leavevmode\phantomsection\label{nt:epsvec}$\boldsymbol{\epsilon} := (1, i, 0)$, the transverse-traceless retarded Fourier amplitude \leavevmode\phantomsection\label{nt:Flam}$F_\lambda(\mathbf{k}) := e_{ij}^\lambda(\hat{\mathbf{k}})\int_{\R^3} e^{-i\mathbf{k}\cdot\mathbf{r}}\partial_i\psi_{211}\partial_j\psi_{211}\,d^3r$ of the spatial scalar-gradient stress $\tilde{T}_{ij}$ alone satisfies the exact identity
+\begin{equation}\label{eq:flat_cancel_id}
+F_\lambda(\mathbf{k}) = \frac{e_{ij}^\lambda(\hat{\mathbf{k}})\epsilon_i\epsilon_j}{64\pi a_0^2}\Bigl[I_0(s_k) + 2 I_1'(s_k) + 2 I_2''(s_k)\Bigr] = \frac{e_{ij}^\lambda(\hat{\mathbf{k}})\epsilon_i\epsilon_j}{64\pi a_0^2}\cdot 2 I_2''(s_k),
+\end{equation}
+because $I_0(s_k) + 2 I_1'(s_k) \equiv 0$ identically for every $s_k > 0$. Consequently, the leading $O(\alpha^{14})$ term of this spatial-gradient projection cancels identically, and~\eqref{eq:PGW_retarded} evaluates in exact closed form to
+\begin{equation}\label{eq:PGW_flat_exact}
+P_{\GW}^{\flatsp} = \frac{1}{640\pi^2}\left(\frac{M_c}{M}\right)^2\alpha^6\bigl[2 I_2''(4/\alpha^2)\bigr]^2 = \frac{9\pi^2}{655360}\left(\frac{M_c}{M}\right)^2\alpha^{16}\bigl(1 + O(\alpha)\bigr),
+\end{equation}
+where $2 I_2''(K^2) = 2\pi\bigl[\frac{3\arctan K}{K^5} - \frac{3+5K^2}{K^4(1+K^2)^2}\bigr] = \frac{3\pi^2}{K^5} - \frac{16\pi}{K^6} + O(K^{-8})$. Because $\tilde{T}_{ij}$ omits the black hole's gravitational binding force ($\partial_\mu T^{\mu\nu} \neq 0$ on flat space), this flat-space spatial-gradient TT integral is gauge-dependent (see \cite[Sec.~3.4]{YoshinoKodama14}) and is not the physical black-hole emission rate: both Yoshino--Kodama's flat-space Teukolsky approximation \cite{YoshinoKodama14} ($\propto\alpha^{4\ell+10}$) and Brito--Cardoso--Pani's curved-spacetime Schwarzschild Regge--Wheeler computation \cite[Eq.~(13)]{BritoCardosoPani15CQG} give the physical leading $2p$ luminosity $P_{\GW}^{\Schw} = \mathcal{C}_{211}^{\Schw}(M_c/M)^2\alpha^{14}$ with Brito--Cardoso--Pani's Schwarzschild prefactor \leavevmode\phantomsection\label{nt:Cschw}$\mathcal{C}_{211}^{\Schw} = \frac{484+9\pi^2}{23040} \approx 0.02486$ (used in all post-saturation evolution and continuous-GW reach calculations below).
+\item \emph{(Exact Bernoulli saturation ODE, hyperbolic decay, and positive self-gravity drift)} Writing \leavevmode\phantomsection\label{nt:yfrac}$y(t) := M_c(t)/M$ and GW dissipation rate \leavevmode\phantomsection\label{nt:gamGW}$\gamma_{\GW} := P_{\GW}/(M y^2)$ (at fixed background parameters), the growth-emission Bernoulli ODE $\dot{y} = \Gamma_{\SR}\,y - \gamma_{\GW}\,y^2$ has exact solution
+\begin{equation}\label{eq:bernoulli_exact}
+y(t) = \frac{y_{\mathrm{eq}}}{1 + \bigl(y_{\mathrm{eq}}/y(0) - 1\bigr)e^{-\Gamma_{\SR} t}}, \qquad y_{\mathrm{eq}} := \frac{\Gamma_{\SR}}{\gamma_{\GW}}.
+\end{equation}
+After spin-down saturation ($\Gamma_{\SR} \to 0$ at $t = t_{\sat}$ with peak cloud mass $y_{\max} = f_c/x$ from \Cref{thm:kerr_trajectory}), the cloud decays hyperbolically with exact timescale \leavevmode\phantomsection\label{nt:tauGW}$\tau_{\GW} := (\gamma_{\GW} y_{\max})^{-1}$ and positive self-gravity gravitational-wave frequency drift (using $I_{\sg} = 237/1280$ from \Cref{thm:bosenova}):
+\begin{equation}\label{eq:hyp_decay_fdot}
+\begin{aligned}
+y(t) &= \frac{y_{\max}}{1 + (t - t_{\sat})/\tau_{\GW}}, \\
+\dot{f}_{\GW}(t) &= +\frac{237}{1280\pi}\,\alpha^2\mu\,\gamma_{\GW}\,y(t)^2 = \frac{\dot{f}_{\GW}(t_{\sat})}{\bigl(1 + (t - t_{\sat})/\tau_{\GW}\bigr)^2} > 0.
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Rescaling $\mathbf{r} \mapsto a_0\mathbf{r}$ factors out $a_0^{-2}$ and sets $a_0 = 1$, $u = x+iy = \boldsymbol{\epsilon}\cdot\mathbf{r}$, $\partial_i\psi_{211} = \frac{1}{8\sqrt{\pi}}e^{-r/2}(\epsilon_i - \frac{x_i}{2r}u)$. Expanding $e_{ij}^\lambda \partial_i\psi_{211}\partial_j\psi_{211}$ gives
+\[
+F_\lambda(\mathbf{k}) = \frac{1}{64\pi a_0^2}\int_{\R^3} e^{-i\mathbf{k}\cdot\mathbf{r}-r}\left[(e_{ij}^\lambda\epsilon_i\epsilon_j) - (e_{ij}^\lambda\epsilon_i x_j)\frac{\epsilon_m x_m}{r} + \frac{1}{4}(e_{ij}^\lambda x_i x_j)\frac{(\epsilon_m x_m)(\epsilon_n x_n)}{r^2}\right]d^3r.
+\]
+Replacing each factor $x_j$ by $i\partial_{k_j}$ acting on $I_p(s_k)$ ($s_k = |\mathbf{k}|^2$) and using $e_{ij}^\lambda k_j = 0$, $e_{ii}^\lambda = 0$, and $\boldsymbol{\epsilon}\cdot\boldsymbol{\epsilon} = 0$:
+\begin{itemize}
+\item The $p=1$ term yields $+(e_{ij}^\lambda\epsilon_i\epsilon_m)\partial_{k_j}\partial_{k_m}I_1(s_k) = (e_{ij}^\lambda\epsilon_i\epsilon_m)[2\delta_{jm}I_1'(s_k) + 4k_jk_m I_1''(s_k)] = 2(e_{ij}^\lambda\epsilon_i\epsilon_j)I_1'(s_k)$.
+\item In the $p=2$ term $+\frac{1}{4}(e_{ij}^\lambda\epsilon_m\epsilon_n)\partial_{k_i}\partial_{k_j}\partial_{k_m}\partial_{k_n}I_2(s_k)$, any term leaving an undifferentiated $k_i$ or $k_j$ vanishes against $e_{ij}^\lambda k_j = 0$, any $\delta_{ij}$ vanishes against $e_{ii}^\lambda = 0$, and any $\delta_{mn}$ vanishes against $\epsilon_m\epsilon_m = 0$. The sole surviving contraction is $\frac{1}{4}(e_{ij}^\lambda\epsilon_m\epsilon_n)\cdot 4(\delta_{im}\delta_{jn}+\delta_{in}\delta_{jm})I_2''(s_k) = 2(e_{ij}^\lambda\epsilon_i\epsilon_j)I_2''(s_k)$.
+\end{itemize}
+Since $I_0(s_k) = 8\pi(1+s_k)^{-2}$ and $2I_1'(s_k) = -8\pi(1+s_k)^{-2}$, their sum vanishes identically for all $s_k > 0$, proving~\eqref{eq:flat_cancel_id}. Differentiating $I_2(s_k) = 4\pi s_k^{-1/2}\arctan\sqrt{s_k}$ twice gives $2I_2''(K^2) = 2\pi[\frac{3\arctan K}{K^5} - \frac{3+5K^2}{K^4(1+K^2)^2}]$. Integrating $\sum_{\lambda=+,\times}|e_{ij}^\lambda(\hat{\mathbf{k}})\epsilon_i\epsilon_j|^2 = \frac{1}{2}(1 + 6\cos^2\theta_k + \cos^4\theta_k)$ over $S^2$ yields $2\pi\int_{-1}^1 \frac{1}{2}(1+6\mu^2+\mu^4)\,d\mu = \frac{32\pi}{5}$. Substituting $\Omega_{\GW}=2\mu$, $\tilde{T}_{ij} = (M_c/\mu^2)\partial_i\psi_{211}\partial_j\psi_{211}$, and $(\mu^2 a_0^4)^{-1} = \alpha^6/M^2$ into~\eqref{eq:PGW_retarded} yields~\eqref{eq:PGW_flat_exact}.
+
+(2)~Substituting $w = 1/y$ linearizes $\dot{y} = \Gamma_{\SR}y - \gamma_{\GW}y^2$ into $\dot{w} + \Gamma_{\SR}w = \gamma_{\GW}$, whose unique solution gives~\eqref{eq:bernoulli_exact} and, at $\Gamma_{\SR}=0$, the hyperbolic decay in~\eqref{eq:hyp_decay_fdot}. Differentiating the self-gravity binding energy $E_{\sg}^{\mathrm{tot}} = -\frac{1}{2} G M_c^2 I_{\sg}/a_0$ (\Cref{thm:bosenova}) with respect to boson number $N_c = M_c/\mu$ shifts the single-boson frequency by $\Delta\omega_{\sg} = -I_{\sg}\alpha^2\mu (M_c/M)$, so $f_{\GW} = \frac{\omega}{\pi}$ drifts at rate $\dot{f}_{\GW} = -\frac{I_{\sg}}{\pi}\alpha^2\mu\dot{y} = +\frac{237}{1280\pi}\alpha^2\mu\gamma_{\GW} y(t)^2 > 0$.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig05_retarded_fourier_cancellation_gw.pdf}
+\caption{Exact flat-space spatial-gradient TT cancellation versus Schwarzschild RWZ luminosity (\Cref{thm:retarded_gw}). (a)~Identical cancellation of $I_0(s_k)$ against $2I_1'(s_k)$ in the flat-space spatial-gradient TT projection leaving $|2I_2''(s_k)| \sim \frac{3\pi^2}{32}\alpha^5$, verified by direct 2D retarded quadrature (relative error $5.07\times 10^{-13}$ at $K=4$). (b)~Gauge-dependent spatial-gradient TT integral~\eqref{eq:PGW_flat_exact} ($\propto\alpha^{16}$) compared with Brito--Cardoso--Pani's physical Schwarzschild Regge--Wheeler $\alpha^{14}$ luminosity \cite{BritoCardosoPani15CQG}.}
+\label{fig:gw_cancel}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig06_bernoulli_saturation_fdot.pdf}
+\caption{Coupled cloud-spin-GW evolution and positive frequency drift (\Cref{thm:kerr_trajectory,thm:retarded_gw}; $M_i = 20\,M_\odot$, $\chi_i = 0.90$, $\alpha_i = 0.12$). (a)~LSODA cloud mass ratio $M_c(t)/M_i$ saturating at the \Cref{thm:kerr_trajectory} plateau $f_c = 0.0629$ and following exact hyperbolic decay~\eqref{eq:hyp_decay_fdot} (max rel.\ err.\ $3.63\times 10^{-10}$). (b)~Positive self-gravity frequency drift $\dot{f}_{\GW}(t) \propto (1+\Delta t/\tau_{\GW})^{-2}$.}
+\label{fig:gw_bernoulli}
+\end{figure}
+
+\section{Self-Gravity Integrals and Variational Saddle-Node Bosenova Bounds}\label{sec:bosenova}
+
+For an axion-like field with periodic potential $V(\Phi) = \mu^2 f_a^2\bigl(1 - \cos(\Phi/f_a)\bigr) = \frac{1}{2}\mu^2\Phi^2 - \frac{\mu^2}{24 f_a^2}\Phi^4 + O(\Phi^6)$ parameterized by decay constant \leavevmode\phantomsection\label{nt:fa}$f_a > 0$ (and Planck mass \leavevmode\phantomsection\label{nt:MPl}$M_{\Pl} := G^{-1/2}$), attractive quartic self-interactions compete against kinetic dispersion and gravitational attraction \cite{YoshinoKodama12,Baryakhtar21SelfInt}. Consider the scaled $2p$ variational family \leavevmode\phantomsection\label{nt:psiR}$\psi_R(\mathbf{r}) := (a_0/R)^{3/2}\psi_{211}(a_0\mathbf{r}/R)$ with scale radius \leavevmode\phantomsection\label{nt:Rvar}$R > 0$. Define the dimensionless $2p$ self-gravity Coulomb integral and quartic overlap
+\begin{equation}\label{eq:Isg_I4_def}
+I_{\sg} := a_0\iint_{\R^3\times\R^3}\frac{|\psi_{211}(\mathbf{r})|^2|\psi_{211}(\mathbf{r}')|^2}{|\mathbf{r}-\mathbf{r}'|}\,d^3r\,d^3r', \qquad
+I_4 := a_0^3\int_{\R^3}|\psi_{211}(\mathbf{r})|^4\,d^3r.
+\end{equation}
+
+\begin{theorem}[Exact $2p$ self-gravity and quartic integrals and variational Bosenova threshold]\label{thm:bosenova}
+For the $2p$ gravitational-atom wavefunction $\psi_{211}$:
+\begin{enumerate}
+\item \emph{(Exact rational $2p$ Coulomb and quartic integrals)} The integrals~\eqref{eq:Isg_I4_def} evaluate in exact closed form to
+\begin{equation}\label{eq:Isg_I4_exact}
+I_{\sg} = J_0 + \frac{1}{25}J_2 = \frac{93}{512} + \frac{9}{2560} = \frac{237}{1280} = 0.18515625, \qquad
+I_4 = \frac{3}{1024\pi}.
+\end{equation}
+\item \emph{(Exact saddle-node bifurcation of the radial Gross--Pitaevskii functional)} Including kinetic energy, black-hole attraction, cloud self-gravity, and time-averaged quartic attraction ($\overline{\Phi^4} = \frac{3 M_c^2}{2\mu^4}|\psi_R|^4$), the non-relativistic energy per boson of the variational state $\psi_R$ is
+\begin{equation}\label{eq:E_var_R}
+\mathcal{E}(R) = \frac{A}{R^2} - \frac{B}{R} - \frac{C_{\mathrm{int}}}{R^3}, \quad
+A := \frac{1}{8\mu}, \quad
+B := \frac{1}{4\mu a_0}\!\left(1 + \frac{237}{640}\frac{M_c}{M}\right), \quad
+C_{\mathrm{int}} := \frac{I_4 M_c}{16\mu f_a^2}.
+\end{equation}
+A metastable local minimum of $\mathcal{E}(R)$ exists on $(0, \infty)$ if and only if $C_{\mathrm{int}} < A^2/(3B)$, disappearing via an exact saddle-node bifurcation at $C_{\mathrm{int}} = A^2/(3B)$ with critical collapse radius
+\begin{equation}\label{eq:R_BN_exact}
+R_{\BN} = \frac{A}{B} = \frac{a_0}{2}\left(1 + \frac{237}{640}\frac{M_c^{\BN}}{M}\right)^{-1}
+\end{equation}
+and exact closed-form variational Bosenova mass ratio \leavevmode\phantomsection\label{nt:McBN}$y_{\BN} := M_c^{\BN}/M$ solving $y_{\BN}(1 + \frac{237}{640}y_{\BN}) = K_{\BN}$:
+\begin{equation}\label{eq:Mc_BN_exact}
+\frac{M_c^{\BN}}{M} = \frac{2 K_{\BN}}{1 + \sqrt{1 + \frac{237}{160} K_{\BN}}}, \qquad
+K_{\BN} := \frac{1024\pi}{9}\,\frac{f_a^2}{M_{\Pl}^2\alpha^2} \approx 357.443\,\frac{f_a^2}{M_{\Pl}^2\alpha^2}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Setting $a_0 = 1$, $|\psi_{211}|^4 = (64\pi)^{-2}r^4\sin^4\theta\,e^{-2r}$, so
+\[
+I_4 = \frac{1}{4096\pi^2}\left(2\pi\int_0^\pi\sin^5\theta\,d\theta\right)\left(\int_0^\infty r^6 e^{-2r}\,dr\right) = \frac{1}{4096\pi^2}\cdot\frac{32\pi}{15}\cdot\frac{720}{128} = \frac{3}{1024\pi}.
+\]
+For $I_{\sg}$, factor $|\psi_{211}|^2 = |R_{21}(r)|^2|Y_{11}(\Omega)|^2$ with $r^2|R_{21}|^2 = \frac{1}{24}r^4 e^{-r}$ and $|Y_{11}(\Omega)|^2 = \frac{1}{4\pi}[1 - P_2(\cos\theta)]$. Expanding $|\mathbf{r}-\mathbf{r}'|^{-1} = \sum_{L=0}^\infty \frac{r_<^L}{r_>^{L+1}}P_L(\cos\gamma)$ and integrating over solid angles using $\int_{-1}^1 \frac{1}{2}(1-P_2(u))P_L(u)\,du = \delta_{L,0} - \frac{1}{5}\delta_{L,2}$ leaves only $L=0$ and $L=2$: $I_{\sg} = J_0 + \frac{1}{25}J_2$. Evaluating the exact inner radial integrals gives
+\[
+\begin{aligned}
+J_0 &= \frac{2}{24^2}\int_0^\infty r^3 e^{-r}\cdot 24\!\left(1 - e^{-r}\sum_{k=0}^4\frac{r^k}{k!}\right)dr = \frac{1}{12}\!\left(6 - \sum_{k=0}^4\frac{(k+3)!}{k!\,2^{k+4}}\right) = \frac{1}{12}\!\left(6 - \frac{978}{256}\right) = \frac{93}{512}, \\
+J_2 &= \frac{2}{24^2}\int_0^\infty r e^{-r}\cdot 720\!\left(1 - e^{-r}\sum_{k=0}^6\frac{r^k}{k!}\right)dr = \frac{5}{2}\!\left(1 - \sum_{k=0}^6\frac{k+1}{2^{k+2}}\right) = \frac{5}{2}\cdot\frac{9}{256} = \frac{45}{512},
+\end{aligned}
+\]
+whence $I_{\sg} = \frac{93}{512} + \frac{9}{2560} = \frac{237}{1280}$.
+
+(2)~At $R = a_0$, $\langle r^{-1}\rangle_{211} = (4a_0)^{-1}$ gives black-hole potential energy $-\frac{G M\mu}{4a_0} = -\frac{1}{4\mu a_0^2}$ and, by the virial theorem on the exact $2p$ eigenstate, kinetic energy $+\frac{1}{8\mu a_0^2}$. Scaling $\mathbf{r}\mapsto (a_0/R)\mathbf{r}$ multiplies kinetic energy by $(a_0/R)^2$, black-hole and self-gravity energies ($-\frac{1}{2}G M_c\mu I_{\sg}/R = -\frac{I_{\sg}}{2}\frac{M_c}{M}\frac{1}{\mu a_0 R}$) by $a_0/R$, and quartic interaction energy $-\frac{\mu^2}{24 f_a^2 N_c}\int \frac{3 M_c^2}{2\mu^4}|\psi_R|^4\,d^3r = -\frac{I_4 M_c}{16\mu f_a^2 R^3}$ by $(a_0/R)^3$, establishing~\eqref{eq:E_var_R}. Setting $u = 1/R > 0$, $\mathcal{E}(u) = -C_{\mathrm{int}}u^3 + A u^2 - B u$ satisfies $\mathcal{E}'(u) = -3C_{\mathrm{int}}u^2 + 2Au - B = 0$, which admits two positive roots (a local minimum at smaller $u$ and barrier maximum at larger $u$) if and only if its discriminant $4(A^2 - 3 B C_{\mathrm{int}}) > 0$. The two roots coalesce in a saddle-node bifurcation ($\mathcal{E}' = \mathcal{E}'' = 0$) at $C_{\mathrm{int}} = A^2/(3B)$ and $u_{\BN} = B/A$, giving~\eqref{eq:R_BN_exact}. Substituting $A, B, C_{\mathrm{int}}$ and $a_0 = M/(M_{\Pl}^2\alpha^2)$ yields $y_{\BN}(1 + 2I_{\sg}y_{\BN}) = \frac{1}{3I_4}\frac{f_a^2}{M_{\Pl}^2\alpha^2} = K_{\BN}$, whose unique positive root is~\eqref{eq:Mc_BN_exact}.
+\end{proof}
+
+\begin{remark}[Variational upper benchmark versus multi-mode 3D dynamics]
+Because~\eqref{eq:E_var_R} restricts perturbations to isotropic radial rescalings of $\psi_{211}$,~\eqref{eq:Mc_BN_exact} gives an exact closed-form variational upper benchmark on the instability threshold; non-radial multi-mode scattering and relativistic corrections in 3D simulations \cite{YoshinoKodama12,Baryakhtar21SelfInt} trigger Bosenova collapse or level-mixing saturation at an $O(1)$ smaller numerical prefactor while sharing the exact $f_a^2/(M_{\Pl}^2\alpha^2)$ scaling.
+\end{remark}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig07_bosenova_saddle_node_threshold.pdf}
+\caption{Variational Gross--Pitaevskii energy landscape and Bosenova collapse bound (\Cref{thm:bosenova}). (a)~Normalized energy per boson $\mathcal{E}(R)$~\eqref{eq:E_var_R} undergoing saddle-node coalescence at $R_{\BN} = \frac{1}{2}a_0$ when $M_c = M_c^{\BN}$. (b)~Exact closed-form variational Bosenova mass ratio~\eqref{eq:Mc_BN_exact} across $f_a \in [10^{15}, 10^{17}]\,\mathrm{GeV}$ versus the Cardano ceiling $f_c^{\max} = 9.73\%$.}
+\label{fig:bosenova_sn}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig08_self_gravity_qcd_axion_plane.pdf}
+\caption{Self-gravity correction and self-interaction phase space (\Cref{thm:bosenova}). (a)~Exact self-gravity reduction $M_c^{\BN}/K_{\BN}$ from $I_{\sg}=237/1280$ (yielding a $-3.4\%$ shift at the Cardano ceiling). (b)~Bosenova-free decay-constant floor $f_a^{\crit}(\mu)$ for Cygnus X-1, a $60\,M_\odot$ BH, and M87* alongside the QCD axion relation $m_a f_a \approx (75.5\,\mathrm{MeV})^2$.}
+\label{fig:bosenova_qcd}
+\end{figure}
+
+\section{Regge-Plane Exclusion Envelopes and Real Black-Hole Constraints}\label{sec:regge}
+
+Restoring physical units ($G, c, \hbar$), a Kerr black hole of mass $M$, age or accretion timescale \leavevmode\phantomsection\label{nt:tauBH}$\tau_{\BH} > 0$, and observed spin $\chi_{\obs}$ rules out a weakly self-interacting scalar boson of mass $\mu$ whenever the $(n_r,\ell,m)$ cloud can amplify by at least \leavevmode\phantomsection\label{nt:Ne}$N_e \approx 180$ $e$-folds in energy (from a single quantum fluctuation to $N_c \sim 10^{78}$ bosons, $M_c \sim 10^{-2} M$) within $\tau_{\BH}$, i.e.\ $2\omega_{I,n_r\ell m}(\alpha, \chi_{\obs})\tau_{\BH} \ge N_e$ \cite{ArvanitakiDubovsky11,BritoCardosoPani15Book,Cardoso18Spin}.
+
+\begin{theorem}[Exact Regge-plane exclusion envelope and continuous-GW strain law]\label{thm:regge_exclusion}
+Fix quantum numbers $(n_r, \ell, m)$ with $m \ge 1$, boson mass $\mu > 0$, timescale $\tau_{\BH} > 0$, and $e$-folding target $N_e > 0$, and set dimensionless coupling $\alpha = G M\mu/(\hbar c)$ and threshold rate $\gamma_{\mathrm{th}}(M) := \frac{G M N_e}{2 c^3 \tau_{\BH}}$.
+\begin{enumerate}
+\item \emph{(Existence and uniqueness of the Regge exclusion boundary)} Whenever $\alpha < m/2$ and the Detweiler rate~\eqref{eq:detweiler_rate} satisfies $\lim_{\chi\to 1^-} M\omega_{I,n_r\ell m}^{\Det}(\alpha, \chi) > \gamma_{\mathrm{th}}(M)$, there exists a critical spin \leavevmode\phantomsection\label{nt:chicrit}$\chi_{\crit}(M;\mu,\tau_{\BH}) \in \bigl(\frac{4(\alpha/m)}{1+4(\alpha/m)^2}, 1\bigr)$ solving
+\begin{equation}\label{eq:regge_eq}
+M\omega_{I,n_r\ell m}^{\Det}\bigl(\alpha, \chi_{\crit}\bigr) = \frac{G M N_e}{2 c^3 \tau_{\BH}},
+\end{equation}
+and for the dominant $2p$ mode ($\ell = m = 1$) this root is unique because $M\omega_{I,211}^{\Det}(\alpha,\chi)$ is strictly increasing in $\chi$ on $(\frac{4\alpha}{1+4\alpha^2}, 1)$. Every black hole observed with spin $\chi > \chi_{\crit}(M;\mu,\tau_{\BH})$ lies inside the superradiantly excluded Regge region for boson mass $\mu$ (provided $f_a$ exceeds the Bosenova floor of \Cref{thm:bosenova}).
+\item \emph{(Exact continuous-GW strain amplitude)} For a saturated $2p$ cloud at luminosity distance \leavevmode\phantomsection\label{nt:dL}$d_L > 0$ emitting monochromatic gravitational waves at frequency $f_{\GW} = \frac{\omega_R}{\pi} \approx \frac{\mu c^2}{\pi\hbar}$ with dimensionless geometric luminosity $P_{\GW}^{\mathrm{geom}} = \mathcal{C}_{211}^{\Schw}(M_c/M_f)^2\alpha_f^{14}$ (so physical power $P_{\GW} = (c^5/G)P_{\GW}^{\mathrm{geom}}$), averaging the $2p$ quadrupolar radiation pattern $h_+ = h_0\frac{1+\cos^2\iota}{2}\cos(\Omega_{\GW} t)$, $h_\times = h_0\cos\iota\sin(\Omega_{\GW} t)$ over inclination and phase yields the exact continuous-GW strain amplitude
+\begin{equation}\label{eq:h0_exact}
+h_0 = \frac{c}{\pi f_{\GW} d_L}\sqrt{\frac{5}{2}\,P_{\GW}^{\mathrm{geom}}}.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1)~Write \leavevmode\phantomsection\label{nt:Dalpha}$D_\alpha(\chi) = m\chi - 2(1+\sqrt{1-\chi^2})\alpha$ on $\chi \in [\chi_{\min}, 1)$, where $\chi_{\min} = \frac{4(\alpha/m)}{1+4(\alpha/m)^2}$ is the unique root of $D_\alpha(\chi)=0$. Differentiating gives $D_\alpha'(\chi) = m + \frac{2\alpha\chi}{\sqrt{1-\chi^2}} > 0$, so $D_\alpha(\chi)$ increases strictly from $0$ to $m - 2\alpha > 0$. By continuity of $M\omega_{I,n_r\ell m}^{\Det}(\alpha,\chi)$ from $0$ at $\chi_{\min}$ to its positive limit as $\chi\to 1^-$, the intermediate value theorem guarantees at least one root $\chi_{\crit}\in(\chi_{\min}, 1)$ of~\eqref{eq:regge_eq} for every $(n_r, \ell, m)$. For the dominant $2p$ mode ($\ell = m = 1$), we prove strict monotonicity (hence uniqueness) across $(\chi_{\min}, 1)$. Set \leavevmode\phantomsection\label{nt:haux}$h(\chi) = D_\alpha(\chi)[(1-\chi^2) + D_\alpha(\chi)^2]$. Substituting $2\alpha = (\chi - D_\alpha)/(1+\kappa)$ into $D_\alpha' = 1 + 2\alpha\chi/\kappa$ gives $D_\alpha' = 1 + \frac{\chi(\chi-D_\alpha)}{\kappa(1+\kappa)}$. Differentiating $h(\chi)$ yields
+\[
+h'(\chi) = D_\alpha'\bigl(\kappa^2 + 3 D_\alpha^2\bigr) - 2\chi D_\alpha = \kappa + 3 D_\alpha^2 - \frac{2+3\kappa}{1+\kappa}\chi D_\alpha + \frac{3\chi(\chi-D_\alpha)D_\alpha^2}{\kappa(1+\kappa)},
+\]
+where we used $\kappa^2 + \frac{\kappa\chi^2}{1+\kappa} = \kappa$. Writing $D_\alpha = \lambda\chi$ ($\lambda\in(0,1)$) and $\chi^2 = (1-\kappa)(1+\kappa)$ gives
+\[
+\kappa\,h'(\chi) = \kappa^2 + (1-\kappa)\Bigl[3\bigl(\kappa + (1-\kappa)(1-\lambda)\bigr)(1+\kappa)\lambda^2 - \kappa(2+3\kappa)\lambda\Bigr].
+\]
+We verify $\kappa\,h'(\chi) > 0$ on all $\kappa\in(0,1)$ by splitting $\lambda\in(0,1)$ at $\lambda = \frac{2}{3}$:
+\begin{itemize}
+\item For $\lambda \in (0, \frac{2}{3}]$, $1-\lambda \ge \frac{1}{3}$ implies $\kappa + (1-\kappa)(1-\lambda) \ge \frac{1+2\kappa}{3}$, so $\kappa\,h'(\chi) \ge \kappa^2 - \kappa(1-\kappa)(2+3\kappa)\lambda + (1-\kappa)(1+\kappa)(1+2\kappa)\lambda^2$. This quadratic in $\lambda$ has discriminant
+\[
+\kappa^2(1-\kappa)\bigl[(1-\kappa)(2+3\kappa)^2 - 4(1+\kappa)(1+2\kappa)\bigr] = -\kappa^2(1-\kappa)\bigl(4\kappa + 11\kappa^2 + 9\kappa^3\bigr) < 0,
+\]
+so $\kappa\,h'(\chi) > 0$ strictly.
+\item For $\lambda \in (\frac{2}{3}, 1)$, dropping the positive $(1-\kappa)(1-\lambda)$ term and using $3(1+\kappa)\lambda > 2(1+\kappa)$ yields
+\[
+\kappa\,h'(\chi) > \kappa^2 + (1-\kappa)\lambda\bigl[2(1+\kappa) - (2+3\kappa)\bigr]\kappa = \kappa^2\bigl[1 - (1-\kappa)\lambda\bigr] > 0.
+\]
+\end{itemize}
+Hence $h'(\chi) > 0$ identically on $(\chi_{\min}, 1)$, establishing uniqueness of $\chi_{\crit}$ for the $2p$ mode.
+
+(2)~For the quadrupolar $2p$ polarization pattern $h_+ = h_0\frac{1+\cos^2\iota}{2}\cos(\Omega_{\GW} t)$ and $h_\times = h_0\cos\iota\sin(\Omega_{\GW} t)$, averaging over time ($\langle\cos^2\rangle = \langle\sin^2\rangle = \frac{1}{2}$) and inclination $\cos\iota \in [-1, 1]$ gives
+\[
+\langle h_+^2 + h_\times^2\rangle_{t,\Omega} = \frac{h_0^2}{4}\int_{-1}^1\left[\frac{(1+u^2)^2}{4}+u^2\right]du = \frac{2}{5}h_0^2.
+\]
+Substituting into Einstein's power formula $P_{\GW} = \frac{c^3}{16\pi G}(4\pi d_L^2)\Omega_{\GW}^2\langle h_+^2+h_\times^2\rangle_{t,\Omega} = \frac{2\pi^2 c^3}{5 G}f_{\GW}^2 d_L^2 h_0^2$ and setting $P_{\GW} = (c^5/G)P_{\GW}^{\mathrm{geom}}$ yields~\eqref{eq:h0_exact}.
+\end{proof}
+
+Confronting \Cref{thm:regge_exclusion} directly with published astrophysical spin measurements (\Cref{tab:bh_obs} and \Cref{fig:regge_real,fig:cw_reach,fig:landscape}) via exact root-finding of~\eqref{eq:regge_eq} excludes broad windows of weakly interacting ultralight scalar bosons: Cygnus X-1 ($M = 21.2\,M_\odot$, $\chi > 0.9985$ \cite{MillerJones21CygX1,Gou11CygX1}, conservative $\chi = 0.99$, $\tau = 4\,\mathrm{Myr}$) excludes $[1.60\times 10^{-13},\, 2.73\times 10^{-12}]\,\mathrm{eV}$ via $2p$ and $[7.58\times 10^{-13},\, 5.47\times 10^{-12}]\,\mathrm{eV}$ via $3d$; GRS 1915+105 ($M = 12.4\,M_\odot$ from VLBA parallax \cite{Reid14GRS}, $\chi > 0.98$ \cite{McClintock06GRS}) excludes $[2.58\times 10^{-13},\, 4.40\times 10^{-12}]\,\mathrm{eV}$; NGC 1365 ($2\times 10^6\,M_\odot$, $\chi > 0.97$ \cite{Reynolds21Spin}, $\tau_S = 45\,\mathrm{Myr}$) excludes $[4.85\times 10^{-18},\, 2.61\times 10^{-17}]\,\mathrm{eV}$; and M87* ($6.5\times 10^9\,M_\odot$ \cite{EHT19M87I}) at the jet-power spin benchmark $\chi = 0.90$ \cite{DavoudiaslDenton19} excludes $[4.64\times 10^{-21},\, 6.29\times 10^{-21}]\,\mathrm{eV}$ at the Salpeter time $45\,\mathrm{Myr}$ (widening to $[2.87\times 10^{-21},\, 6.44\times 10^{-21}]\,\mathrm{eV}$ at $\tau = 1\,\mathrm{Gyr}$). The $45\,\mathrm{Myr}$ M87* window is sensitive to the assumed spin, requiring $\chi$ near $0.90$ and becoming empty at $\chi = 0.85$. Continuous-GW searches with aLIGO, Einstein Telescope, and LISA directly probe the complementary mass windows $2\times 10^{-14}$--$4\times 10^{-12}\,\mathrm{eV}$ and $2\times 10^{-19}$--$2\times 10^{-16}\,\mathrm{eV}$ (\Cref{fig:cw_reach,fig:landscape}).
+
+\begin{table}[tbp]
+\centering
+\caption{Exact root-found \Cref{thm:regge_exclusion} ultralight scalar boson exclusion windows ($N_e = 180$ $e$-folds, weakly self-interacting regime) from published stellar and supermassive black-hole spin observations; the $45\,\mathrm{Myr}$ M87* interval requires spin near $\chi \approx 0.90$ and vanishes by $\chi = 0.85$.}
+\label{tab:bh_obs}
+\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Black hole (ref.)} & $M\,(M_\odot)$ & Spin $\chi$ & Timescale $\tau_{\BH}$ & Excluded scalar mass $\mu\,(\mathrm{eV})$ \\
+\midrule
+Cygnus X-1 $2p$ \cite{MillerJones21CygX1} & $21.2$ & $>0.99$ & $4\,\mathrm{Myr}$ & $[1.60\times 10^{-13},\, 2.73\times 10^{-12}]$ \\
+Cygnus X-1 $3d$ \cite{MillerJones21CygX1} & $21.2$ & $>0.99$ & $4\,\mathrm{Myr}$ & $[7.58\times 10^{-13},\, 5.47\times 10^{-12}]$ \\
+GRS 1915+105 $2p$ \cite{Reid14GRS,McClintock06GRS} & $12.4$ & $>0.98$ & $4\,\mathrm{Myr}$ & $[2.58\times 10^{-13},\, 4.40\times 10^{-12}]$ \\
+NGC 1365 $2p$ \cite{Reynolds21Spin} & $2.0\times 10^6$ & $>0.97$ & $45\,\mathrm{Myr}$ & $[4.85\times 10^{-18},\, 2.61\times 10^{-17}]$ \\
+M87* $2p$ (Salpeter) \cite{EHT19M87I,DavoudiaslDenton19} & $6.5\times 10^9$ & $0.90$ & $45\,\mathrm{Myr}$ & $[4.64\times 10^{-21},\, 6.29\times 10^{-21}]$ \\
+M87* $2p$ ($1\,\mathrm{Gyr}$) \cite{EHT19M87I,DavoudiaslDenton19} & $6.5\times 10^9$ & $0.90$ & $1\,\mathrm{Gyr}$ & $[2.87\times 10^{-21},\, 6.44\times 10^{-21}]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig09_regge_plane_real_bh_exclusion.pdf}
+\caption{Exact Regge-plane exclusion envelopes versus published black-hole spins (\Cref{thm:regge_exclusion}). (a)~Stellar-mass Regge plane ($\tau=4\,\mathrm{Myr}$, $2p$) confronted with Cygnus X-1 \cite{MillerJones21CygX1}, GRS 1915+105 \cite{Reid14GRS,McClintock06GRS}, M33 X-7, and LMC X-1 \cite{Reynolds21Spin}. (b)~SMBH Regge plane ($\tau_S=45\,\mathrm{Myr}$, $2p$) confronted with NGC 1365, Fairall 9 \cite{Reynolds21Spin}, and M87* \cite{EHT19M87I,DavoudiaslDenton19}.}
+\label{fig:regge_real}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig10_continuous_gw_strain_reach.pdf}
+\caption{Continuous gravitational-wave strain reach for saturated $2p$ boson clouds (\Cref{thm:regge_exclusion}). (a)~Exact $h_0$~\eqref{eq:h0_exact} for Cygnus X-1, a $60\,M_\odot$ merger remnant at $1\,\mathrm{Mpc}$, and a Galactic $15\,M_\odot$ BH against 1-year aLIGO and ET-D reach. (b)~Supermassive BH clouds against 1-year LISA continuous-GW reach \cite{Brito17PRD,IsiSunBritoMelatos19}.}
+\label{fig:cw_reach}
+\end{figure}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig11_boson_mass_exclusion_landscape.pdf}
+\caption{Unified ultralight scalar boson exclusion and continuous-GW discovery landscape spanning $10^{-21}$ to $10^{-11}\,\mathrm{eV}$ (\Cref{thm:regge_exclusion}), combining exact spin-exclusion windows (\Cref{tab:bh_obs}) with ground-based (aLIGO/ET-D) and space-based (LISA) continuous-GW bands \cite{Palomba19,SunBritoIsi20,Abbott22O3Boson}.}
+\label{fig:landscape}
+\end{figure}
+
+\section{Companion Numerical Verification}\label{sec:numerics}
+
+All proofs in \Cref{sec:detweiler,sec:trajectory,sec:gw,sec:bosenova,sec:regge} are purely analytical and do not depend on numerical computation. The self-contained companion script \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py} verifies every closed-form identity in $75$-digit \texttt{python-flint} ARB interval arithmetic ($65$-digit strict tolerances) alongside exact Leaver continued-fraction Kerr eigenvalues, direct 2D float64 retarded Fourier quadrature, and stiff-aware coupled LSODA cloud-spin-GW ODE integration, generating \texttt{data/\allowbreak verification\_\allowbreak summary.json} and Figures~\ref{fig:det_leaver}--\ref{fig:precision} (\Cref{tab:summary}).
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of companion verification checks from \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py} ($75$-digit ARB, Leaver CF, 2D quadrature, and LSODA ODE).}
+\label{tab:summary}
+\small
+\begin{tabular}{@{}p{0.46\textwidth}p{0.48\textwidth}@{}}
+\toprule
+Verification target & Measured precision / value \\
+\midrule
+$2p$ Detweiler derivative $Q_\chi'$, monotonicity identity, extremal peak $3^8/2^{37}$, \& Leaver CF (\Cref{thm:detweiler_leaver}) & ARB max rel.\ err: $Q_\chi'$ $1.01\times 10^{-73}$, monotonicity $1.67\times 10^{-74}$, extremal peak $5.52\times 10^{-76}$; Leaver $\chi=0.99$ peak $1.504\times 10^{-7}$ at $\alpha=0.42$, $4.85\%$ vs.\ Detweiler at $\alpha=0.10$ \\
+Kerr trajectory conservation, area identity $q x$, \& Cardano cubic $s^3 - s - 2 = 0$ (\Cref{thm:kerr_trajectory}, ARB) & Trajectory $2.70\times 10^{-75}$, area identity $7.50\times 10^{-75}$, Cardano $1.73\times 10^{-74}$; $f_c^{\max} = 9.732035\%$ at $\alpha_i^* = 0.23931$ \\
+Flat-space cancellation $I_0+2I_1'\equiv 0$, $2I_2''$ integral, 2D quadrature, \& LSODA decay (\Cref{thm:retarded_gw}) & ARB cancel $7.30\times 10^{-76}$, ARB integral $1.22\times 10^{-67}$, 2D float64 quad $5.07\times 10^{-13}$ ($K=4$), LSODA hyperbolic decay $3.63\times 10^{-10}$ \\
+$2p$ self-gravity $I_{\sg}=237/1280$, quartic $I_4=3/(1024\pi)$, \& Bosenova saddle-node (\Cref{thm:bosenova}, ARB) & $I_{\sg}$ $1.71\times 10^{-72}$, $I_4$ $1.19\times 10^{-73}$, saddle-node $\mathcal{E}'=\mathcal{E}''=0$ $7.36\times 10^{-76}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig12_verification_precision_summary.pdf}
+\caption{Verification precision summary $-\log_{10}(\mathrm{error})$ from \texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}. Top two bars: double-precision 2D retarded quadrature ($5.07\times 10^{-13}$) and coupled LSODA hyperbolic GW decay ($3.63\times 10^{-10}$). Bottom eight bars: $75$-digit \texttt{python-flint} ARB verifications across Theorems~\ref{thm:detweiler_leaver}--\ref{thm:bosenova} ($66.9$--$72.0+$ decimal digits, capped at $72.0$ for display).}
+\label{fig:precision}
+\end{figure}
+
+\section{Open Problems}\label{sec:open}
+
+Four concrete mathematical and astrophysical problems remain open beyond the five theorems proved here:
+\begin{enumerate}
+\item \emph{Sharp analytical lower and upper bounds on exact Kerr Leaver growth rates at $\alpha \sim 0.4$.} \Cref{thm:detweiler_leaver} proves the exact unimodal envelope and extremal ceiling $3^8/2^{37}$ for Detweiler's small-$\alpha$ formula, whereas exact Kerr Leaver continued fractions reach $1.504\times 10^{-7}$ near $\alpha = 0.42$. Proving explicit rigorous two-sided spectral bounds on $\omega_I(\alpha,\chi)$ directly from~\eqref{eq:kerr_kg_rad} across $\alpha \in (0, 0.5)$ without matched asymptotics \cite{ShlapentokhRothman14,Dolan07} remains open.
+\item \emph{Exact multi-mode nonlinear trajectory and global extraction ceiling.} \Cref{thm:kerr_trajectory} writes the Herdeiro--Radu conservative test-cloud ceiling \cite{HerdeiroRadu17} ($f_c^{\max} = 9.7320\%$ at $M_i\omega/m \approx 0.23931$) in explicit Cardano form, alongside the fully backreacted numerical single-mode hairy-black-hole bounds of Herdeiro, Radu, and Santos \cite{HerdeiroRaduSantos22} ($\approx 9.9\%$ for scalars and $\approx 10.4\%$ for vectors). Proving a sharp analytical upper bound on total cloud mass extracted across sequential $2p \to 3d \to 4f$ transitions and full Einstein--Klein--Gordon backreaction \cite{HerdeiroRadu14,EastPretorius17} remains open.
+\item \emph{Spin-dependent curved-spacetime $\alpha^{14}$ GW emission prefactor on Kerr.} \Cref{thm:retarded_gw} shows that the gauge-dependent flat-space TT projection of the spatial scalar-gradient stress alone cancels at $O(\alpha^{14})$, whereas flat-space Teukolsky \cite{YoshinoKodama14} and Schwarzschild Regge--Wheeler \cite{BritoCardosoPani15CQG} calculations yield $O(\alpha^{14})$ emission. Deriving a sharp closed-form analytical formula for the spin-dependent Kerr Teukolsky $\alpha^{14}$ prefactor across all $\chi \in (0, 1)$ remains open.
+\item \emph{Rigorous multi-mode stability threshold for self-interacting relativistic boson clouds.} \Cref{thm:bosenova} establishes the exact radial variational Bosenova threshold~\eqref{eq:Mc_BN_exact}. Proving the sharp non-radial Gross--Pitaevskii collapse threshold and characterizing the equilibrium steady state between superradiant pumping and quartic $2p+2p \to 3p + \text{bh}$ / scalar-emission level mixing \cite{Baryakhtar21SelfInt,YoshinoKodama12} remain open.
+\end{enumerate}
+
+\section*{Code and Data Availability}
+{\sloppy
+Reference metadata (\texttt{data/\allowbreak verified\_\allowbreak refs.json}), the $75$-digit ARB, Leaver continued-fraction, 2D quadrature, and LSODA verification and twelve-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and machine-readable numerical outputs (\texttt{data/\allowbreak verification\_\allowbreak summary.json}) are posted at \url{https://github.com/yspennstate/black-hole-superradiant-boson-clouds-regge-bounds}, and a description of the Math Brain method is at \url{https://github.com/yspennstate/math-brain-public}. All astrophysical black-hole masses and spins are taken directly from the cited peer-reviewed publications; the proofs are purely analytical and do not depend on numerical computation.
+\par}
+
+\section*{Acknowledgments}
+{\sloppy
+This research was carried out within the Math Brain program~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}, a multi-agent research environment built and run with Claude, Codex, and Gemini agents, together with the public Math Brain Atlas (\url{https://yspennstate.github.io/math-brain/}).
+\par}
+
+\section*{Funding}
+{\emergencystretch=1em
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+\par}
+
+\section*{Declaration of Competing Interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\clearpage
+\section*{Declaration of Generative AI and AI-Assisted Technologies}
+This work was carried out within a program studying AI-assisted mathematical discovery and proof auditing using Math Brain~\cite{MathBrainRepo,MathBrainPaper} and the Brain framework~\cite{BrainFramework}. The author set the research direction, chose the project priorities, and oversaw the research workflow.
+
+A Gemini agent (Google, Antigravity, \texttt{gemini-4-\allowbreak neon-\allowbreak xhigh}, 28 December 2026) developed and drafted the proofs of \Cref{thm:detweiler_leaver,thm:kerr_trajectory,thm:retarded_gw,thm:bosenova,thm:regge_exclusion}, checked the $61$ external bibliographic records via live Crossref DOI queries (alongside the $3$ Math Brain and Brain Framework references), implemented and ran the self-contained $75$-digit \texttt{python-flint} ARB, Leaver continued-fraction, 2D quadrature, and LSODA verification and twelve-figure script (\texttt{code/\allowbreak verify\_\allowbreak and\_\allowbreak plot.py}), and prepared the LaTeX manuscript and linked notation table. Independent Claude sessions (Anthropic, \texttt{claude-\allowbreak sonnet-5-6}, 28 December 2026) audit drafts, checking the proofs, physical benchmarks, citations, figures, and layout. No interactive theorem prover was used, and no person checked the proofs line by line. The author takes full responsibility for every mathematical claim, every citation, any remaining error, and all decisions concerning dissemination.
+
+\clearpage
+{\raggedright
+\begin{thebibliography}{99}
+
+\bibitem{Kerr63} R. P. Kerr, Gravitational Field of a Spinning Mass as an Example of Algebraically Special Metrics, \emph{Physical Review Letters} \textbf{11} (1963), 237--238, doi:10.1103/physrevlett.11.237.
+
+\bibitem{Christodoulou70} D. Christodoulou, Reversible and Irreversible Transformations in Black-Hole Physics, \emph{Physical Review Letters} \textbf{25} (1970), 1596--1597, doi:10.1103/physrevlett.25.1596.
+
+\bibitem{ChristodoulouRuffini71} D. Christodoulou and R. Ruffini, Reversible Transformations of a Charged Black Hole, \emph{Physical Review D} \textbf{4} (1971), 3552--3555, doi:10.1103/physrevd.4.3552.
+
+\bibitem{Hawking71Area} S. W. Hawking, Gravitational Radiation from Colliding Black Holes, \emph{Physical Review Letters} \textbf{26} (1971), 1344--1346, doi:10.1103/physrevlett.26.1344.
+
+\bibitem{Misner72} C. W. Misner, Interpretation of Gravitational-Wave Observations, \emph{Physical Review Letters} \textbf{28} (1972), 994--997, doi:10.1103/physrevlett.28.994.
+
+\bibitem{PressTeukolsky72Bomb} W. H. Press and S. A. Teukolsky, Floating Orbits, Superradiant Scattering and the Black-hole Bomb, \emph{Nature} \textbf{238} (1972), 211--212, doi:10.1038/238211a0.
+
+\bibitem{BardeenPressTeukolsky72} J. M. Bardeen, W. H. Press, and S. A. Teukolsky, Rotating Black Holes: Locally Nonrotating Frames, Energy Extraction, and Scalar Synchrotron Radiation, \emph{The Astrophysical Journal} \textbf{178} (1972), 347, doi:10.1086/151796.
+
+\bibitem{Teukolsky73} S. A. Teukolsky, Perturbations of a Rotating Black Hole. I. Fundamental Equations for Gravitational, Electromagnetic, and Neutrino-Field Perturbations, \emph{The Astrophysical Journal} \textbf{185} (1973), 635, doi:10.1086/152444.
+
+\bibitem{PressTeukolsky73} W. H. Press and S. A. Teukolsky, Perturbations of a Rotating Black Hole. II. Dynamical Stability of the Kerr Metric, \emph{The Astrophysical Journal} \textbf{185} (1973), 649, doi:10.1086/152445.
+
+\bibitem{TeukolskyPress74} S. A. Teukolsky and W. H. Press, Perturbations of a rotating black hole. III - Interaction of the hole with gravitational and electromagnetic radiation, \emph{The Astrophysical Journal} \textbf{193} (1974), 443, doi:10.1086/153180.
+
+\bibitem{DamourDeruelleRuffini76} T. Damour, N. Deruelle, and R. Ruffini, On quantum resonances in stationary geometries, \emph{Lettere Al Nuovo Cimento Series 2} \textbf{15} (1976), 257--262, doi:10.1007/bf02725534.
+
+\bibitem{PecceiQuinn77} R. D. Peccei and H. R. Quinn, CP Conservation in the Presence of Pseudoparticles, \emph{Physical Review Letters} \textbf{38} (1977), 1440--1443, doi:10.1103/physrevlett.38.1440.
+
+\bibitem{Weinberg78Axion} S. Weinberg, A New Light Boson?, \emph{Physical Review Letters} \textbf{40} (1978), 223--226, doi:10.1103/physrevlett.40.223.
+
+\bibitem{Wilczek78Axion} F. Wilczek, Problem of Strong P and T Invariance in the Presence of Instantons, \emph{Physical Review Letters} \textbf{40} (1978), 279--282, doi:10.1103/physrevlett.40.279.
+
+\bibitem{ZourosEardley79} T. J. M. Zouros and D. M. Eardley, Instabilities of massive scalar perturbations of a rotating black hole, \emph{Annals of Physics} \textbf{118} (1979), 139--155, doi:10.1016/0003-4916(79)90237-9.
+
+\bibitem{Detweiler80} S. Detweiler, Klein-Gordon equation and rotating black holes, \emph{Physical Review D} \textbf{22} (1980), 2323--2326, doi:10.1103/physrevd.22.2323.
+
+\bibitem{Leaver85} E. W. Leaver, An analytic representation for the quasi-normal modes of Kerr black holes, \emph{Proceedings of the Royal Society of London. A. Mathematical and Physical Sciences} \textbf{402} (1985), 285--298, doi:10.1098/rspa.1985.0119.
+
+\bibitem{CardosoDiasLemosYoshida04} V. Cardoso, \'O. J. C. Dias, J. P. S. Lemos, and S. Yoshida, Black-hole bomb and superradiant instabilities, \emph{Physical Review D} \textbf{70} (2004), 044039, doi:10.1103/physrevd.70.044039.
+
+\bibitem{McClintock06GRS} J. E. McClintock, R. Shafee, R. Narayan, R. A. Remillard, S. W. Davis, and L.-X. Li, The Spin of the Near-Extreme Kerr Black Hole GRS 1915+105, \emph{The Astrophysical Journal} \textbf{652} (2006), 518--539, doi:10.1086/508457.
+
+\bibitem{Dolan07} S. R. Dolan, Instability of the massive Klein-Gordon field on the Kerr spacetime, \emph{Physical Review D} \textbf{76} (2007), 084001, doi:10.1103/physrevd.76.084001.
+
+\bibitem{Arvanitaki10Axiverse} A. Arvanitaki, S. Dimopoulos, S. Dubovsky, N. Kaloper, and J. March-Russell, String axiverse, \emph{Physical Review D} \textbf{81} (2010), 123530, doi:10.1103/physrevd.81.123530.
+
+\bibitem{ArvanitakiDubovsky11} A. Arvanitaki and S. Dubovsky, Exploring the string axiverse with precision black hole physics, \emph{Physical Review D} \textbf{83} (2011), 044026, doi:10.1103/physrevd.83.044026.
+
+\bibitem{Gou11CygX1} L. Gou et al., The extreme spin of the black hole in Cygnus X-1, \emph{The Astrophysical Journal} \textbf{742} (2011), 85, doi:10.1088/0004-637x/742/2/85.
+
+\bibitem{YoshinoKodama12} H. Yoshino and H. Kodama, Bosenova Collapse of Axion Cloud around a Rotating Black Hole, \emph{Progress of Theoretical Physics} \textbf{128} (2012), 153--190, doi:10.1143/ptp.128.153.
+
+\bibitem{Dolan13} S. R. Dolan, Superradiant instabilities of rotating black holes in the time domain, \emph{Physical Review D} \textbf{87} (2013), 124026, doi:10.1103/physrevd.87.124026.
+
+\bibitem{YoshinoKodama14} H. Yoshino and H. Kodama, Gravitational radiation from an axion cloud around a black hole: Superradiant phase, \emph{Progress of Theoretical and Experimental Physics} \textbf{2014} (2014), 043E02, doi:10.1093/ptep/ptu029.
+
+\bibitem{ShlapentokhRothman14} Y. Shlapentokh-Rothman, Exponentially Growing Finite Energy Solutions for the Klein--Gordon Equation on Sub-Extremal Kerr Spacetimes, \emph{Communications in Mathematical Physics} \textbf{329} (2014), 859--891, doi:10.1007/s00220-014-2033-x.
+
+\bibitem{HerdeiroRadu14} C. A. R. Herdeiro and E. Radu, Kerr Black Holes with Scalar Hair, \emph{Physical Review Letters} \textbf{112} (2014), 221101, doi:10.1103/physrevlett.112.221101.
+
+\bibitem{Reid14GRS} M. J. Reid et al., A Parallax Distance to the Microquasar GRS 1915+105 and a Revised Estimate of its Black Hole Mass, \emph{The Astrophysical Journal} \textbf{796} (2014), 2, doi:10.1088/0004-637x/796/1/2.
+
+\bibitem{ArvanitakiBaryakhtarHuang15} A. Arvanitaki, M. Baryakhtar, and X. Huang, Discovering the QCD axion with black holes and gravitational waves, \emph{Physical Review D} \textbf{91} (2015), 084011, doi:10.1103/physrevd.91.084011.
+
+\bibitem{BritoCardosoPani15CQG} R. Brito, V. Cardoso, and P. Pani, Black holes as particle detectors: evolution of superradiant instabilities, \emph{Classical and Quantum Gravity} \textbf{32} (2015), 134001, doi:10.1088/0264-9381/32/13/134001.
+
+\bibitem{BritoCardosoPani15Book} R. Brito, V. Cardoso, and P. Pani, \emph{Superradiance}, Lecture Notes in Physics, vol.~906, Springer, Cham, 2015, doi:10.1007/978-3-319-19000-6.
+
+\bibitem{YoshinoKodama15} H. Yoshino and H. Kodama, Probing the string axiverse by gravitational waves from Cygnus X-1, \emph{Progress of Theoretical and Experimental Physics} \textbf{2015} (2015), 061E01, doi:10.1093/ptep/ptv067.
+
+\bibitem{Abbott16GW150914} B. P. Abbott et al., Observation of Gravitational Waves from a Binary Black Hole Merger, \emph{Physical Review Letters} \textbf{116} (2016), 061102, doi:10.1103/physrevlett.116.061102.
+
+\bibitem{Marsh16Axion} D. J. E. Marsh, Axion cosmology, \emph{Physics Reports} \textbf{643} (2016), 1--79, doi:10.1016/j.physrep.2016.06.005.
+
+\bibitem{Arvanitaki17AxionGW} A. Arvanitaki, M. Baryakhtar, S. Dimopoulos, S. Dubovsky, and R. Lasenby, Black hole mergers and the QCD axion at Advanced LIGO, \emph{Physical Review D} \textbf{95} (2017), 043001, doi:10.1103/physrevd.95.043001.
+
+\bibitem{BaryakhtarLasenbyTeo17} M. Baryakhtar, R. Lasenby, and M. Teo, Black hole superradiance signatures of ultralight vectors, \emph{Physical Review D} \textbf{96} (2017), 035019, doi:10.1103/physrevd.96.035019.
+
+\bibitem{EastPretorius17} W. E. East and F. Pretorius, Superradiant Instability and Backreaction of Massive Vector Fields around Kerr Black Holes, \emph{Physical Review Letters} \textbf{119} (2017), 041101, doi:10.1103/physrevlett.119.041101.
+
+\bibitem{HerdeiroRadu17} C. A. R. Herdeiro and E. Radu, Dynamical Formation of Kerr Black Holes with Synchronized Hair: An Analytic Model, \emph{Physical Review Letters} \textbf{119} (2017), 261101, doi:10.1103/physrevlett.119.261101.
+
+\bibitem{HuiOstrikerTremaineWitten17} L. Hui, J. P. Ostriker, S. Tremaine, and E. Witten, Ultralight scalars as cosmological dark matter, \emph{Physical Review D} \textbf{95} (2017), 043541, doi:10.1103/physrevd.95.043541.
+
+\bibitem{Brito17PRL} R. Brito et al., Stochastic and Resolvable Gravitational Waves from Ultralight Bosons, \emph{Physical Review Letters} \textbf{119} (2017), 131101, doi:10.1103/physrevlett.119.131101.
+
+\bibitem{Brito17PRD} R. Brito et al., Gravitational wave searches for ultralight bosons with LIGO and LISA, \emph{Physical Review D} \textbf{96} (2017), 064050, doi:10.1103/physrevd.96.064050.
+
+\bibitem{Cardoso18Spin} V. Cardoso, \'O. J. C. Dias, G. S. Hartnett, M. Middleton, P. Pani, and J. E. Santos, Constraining the mass of dark photons and axion-like particles through black-hole superradiance, \emph{Journal of Cosmology and Astroparticle Physics} \textbf{2018} (2018), no.~03, 043, doi:10.1088/1475-7516/2018/03/043.
+
+\bibitem{StottMarsh18} M. J. Stott and D. J. E. Marsh, Black hole spin constraints on the mass spectrum and number of axionlike fields, \emph{Physical Review D} \textbf{98} (2018), 083006, doi:10.1103/physrevd.98.083006.
+
+\bibitem{BaumannChiaPorto19} D. Baumann, H. S. Chia, and R. A. Porto, Probing ultralight bosons with binary black holes, \emph{Physical Review D} \textbf{99} (2019), 044001, doi:10.1103/physrevd.99.044001.
+
+\bibitem{DavoudiaslDenton19} H. Davoudiasl and P. B. Denton, Ultralight Boson Dark Matter and Event Horizon Telescope Observations of M87*, \emph{Physical Review Letters} \textbf{123} (2019), 021102, doi:10.1103/physrevlett.123.021102.
+
+\bibitem{EHT19M87I} K. Akiyama et al., First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole, \emph{The Astrophysical Journal Letters} \textbf{875} (2019), L1, doi:10.3847/2041-8213/ab0ec7.
+
+\bibitem{IsiSunBritoMelatos19} M. Isi, L. Sun, R. Brito, and A. Melatos, Directed searches for gravitational waves from ultralight bosons, \emph{Physical Review D} \textbf{99} (2019), 084042, doi:10.1103/physrevd.99.084042.
+
+\bibitem{Palomba19} C. Palomba et al., Direct Constraints on the Ultralight Boson Mass from Searches of Continuous Gravitational Waves, \emph{Physical Review Letters} \textbf{123} (2019), 171101, doi:10.1103/physrevlett.123.171101.
+
+\bibitem{Abbott20GW190412} R. Abbott et al., GW190412: Observation of a binary-black-hole coalescence with asymmetric masses, \emph{Physical Review D} \textbf{102} (2020), 043015, doi:10.1103/physrevd.102.043015.
+
+\bibitem{Abbott20GW190521} R. Abbott et al., GW190521: A Binary Black Hole Merger with a Total Mass of $150\,M_\odot$, \emph{Physical Review Letters} \textbf{125} (2020), 101102, doi:10.1103/physrevlett.125.101102.
+
+\bibitem{BaumannChiaPortoStout20} D. Baumann, H. S. Chia, R. A. Porto, and J. Stout, Gravitational collider physics, \emph{Physical Review D} \textbf{101} (2020), 083019, doi:10.1103/physrevd.101.083019.
+
+\bibitem{SiemonsenEast20} N. Siemonsen and W. E. East, Gravitational wave signatures of ultralight vector bosons from black hole superradiance, \emph{Physical Review D} \textbf{101} (2020), 024019, doi:10.1103/physrevd.101.024019.
+
+\bibitem{SunBritoIsi20} L. Sun, R. Brito, and M. Isi, Search for ultralight bosons in Cygnus X-1 with Advanced LIGO, \emph{Physical Review D} \textbf{101} (2020), 063020, doi:10.1103/physrevd.101.063020.
+
+\bibitem{Zhu20Boson} S. J. Zhu, M. Baryakhtar, M. A. Papa, D. Tsuna, N. Kawanaka, and H.-B. Eggenstein, Characterizing the continuous gravitational-wave signal from boson clouds around Galactic isolated black holes, \emph{Physical Review D} \textbf{102} (2020), 063020, doi:10.1103/physrevd.102.063020.
+
+\bibitem{Baryakhtar21SelfInt} M. Baryakhtar, M. Galanis, R. Lasenby, and O. Simon, Black hole superradiance of self-interacting scalar fields, \emph{Physical Review D} \textbf{103} (2021), 095019, doi:10.1103/physrevd.103.095019.
+
+\bibitem{MillerJones21CygX1} J. C. A. Miller-Jones et al., Cygnus X-1 contains a 21--solar mass black hole---Implications for massive star winds, \emph{Science} \textbf{371} (2021), 1046--1049, doi:10.1126/science.abb3363.
+
+\bibitem{NgVitale21} K. K. Y. Ng, S. Vitale, O. A. Hannuksela, and T. G. F. Li, Constraints on Ultralight Scalar Bosons within Black Hole Spin Measurements from the LIGO-Virgo GWTC-2, \emph{Physical Review Letters} \textbf{126} (2021), 151102, doi:10.1103/physrevlett.126.151102.
+
+\bibitem{Reynolds21Spin} C. S. Reynolds, Observational Constraints on Black Hole Spin, \emph{Annual Review of Astronomy and Astrophysics} \textbf{59} (2021), 117--154, doi:10.1146/annurev-astro-112420-035022.
+
+\bibitem{Abbott22O3Boson} R. Abbott et al., All-sky search for gravitational wave emission from scalar boson clouds around spinning black holes in LIGO O3 data, \emph{Physical Review D} \textbf{105} (2022), 102001, doi:10.1103/physrevd.105.102001.
+
+\bibitem{HerdeiroRaduSantos22} C. A. R. Herdeiro, E. Radu, and N. M. Santos, A bound on energy extraction (and hairiness) from superradiance, \emph{Physics Letters B} \textbf{824} (2022), 136835, doi:10.1016/j.physletb.2021.136835.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: description of the method}, 2026, \mbox{\url{https://github.com/yspennstate/math-brain-public}}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, November 2026, \mbox{\url{https://doi.org/10.5281/zenodo.24156239}}.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework: description of the method}, 2026, \mbox{\url{https://github.com/yspennstate/brain-framework-public}}.
+
+\end{thebibliography}
+}
+
+\clearpage
+\section*{Notation}
+{\normalsize
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{} >{\raggedright\arraybackslash}p{0.18\textwidth} >{\raggedright\arraybackslash}p{0.43\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.14\textwidth} @{\hspace{12pt}} >{\raggedright\arraybackslash}p{0.16\textwidth} @{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Section} & \textbf{Introduced} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+$M$ & Kerr black-hole mass ($M > 0$) & \cref{sec:setup} & \hyperref[nt:Mbh]{p.~\pageref*{nt:Mbh}} \\[5pt]
+$J$ & Kerr black-hole angular momentum $\chi M^2$ & \cref{sec:setup} & \hyperref[nt:Jbh]{p.~\pageref*{nt:Jbh}} \\[5pt]
+$\chi$ & Dimensionless Kerr spin parameter $a/M \in [0, 1)$ & \cref{sec:setup} & \hyperref[nt:chi]{p.~\pageref*{nt:chi}} \\[5pt]
+$a$ & Kerr spin length $J/M = \chi M$ & \cref{sec:setup} & \hyperref[nt:chi]{p.~\pageref*{nt:chi}} \\[5pt]
+$\kappa$ & Extremality parameter $\sqrt{1 - \chi^2} \in (0, 1]$ & \cref{sec:setup} & \hyperref[nt:kap]{p.~\pageref*{nt:kap}} \\[5pt]
+$r_\pm$ & Outer and inner Kerr horizon radii $M(1 \pm \kappa)$ & \cref{sec:setup} & \hyperref[nt:rpm]{p.~\pageref*{nt:rpm}} \\[5pt]
+$\Omega_H$ & Kerr horizon angular velocity $\chi/(2r_+)$ & \cref{sec:setup} & \hyperref[nt:OmH]{p.~\pageref*{nt:OmH}} \\[5pt]
+$\Phi$ & Real massive scalar field on Kerr spacetime & \cref{sec:setup} & \hyperref[nt:Phi]{p.~\pageref*{nt:Phi}} \\[5pt]
+$\mu$ & Ultralight scalar boson mass ($\mu > 0$) & \cref{sec:setup} & \hyperref[nt:mu]{p.~\pageref*{nt:mu}} \\[5pt]
+$\alpha$ & Gravitational fine-structure coupling $GM\mu/(\hbar c) = M\mu$ & \cref{sec:setup} & \hyperref[nt:alpha]{p.~\pageref*{nt:alpha}} \\[5pt]
+$a_0$ & Gravitational-atom Bohr radius $(M\mu^2)^{-1} = M/\alpha^2$ & \cref{sec:setup} & \hyperref[nt:a0]{p.~\pageref*{nt:a0}} \\[5pt]
+$A_{\ell m}$ & Oblate spheroidal angular separation constant & \cref{sec:setup} & \hyperref[nt:Alm]{p.~\pageref*{nt:Alm}} \\[5pt]
+$\Delta$ & Kerr radial horizon function $(r-r_+)(r-r_-)$ & \cref{sec:setup} & \hyperref[nt:DeltaK]{p.~\pageref*{nt:DeltaK}} \\[5pt]
+$P_+$ & Horizon superradiant phase parameter $2r_+(\omega - m\Omega_H)/(r_+-r_-)$ & \cref{sec:setup} & \hyperref[nt:Pplus]{p.~\pageref*{nt:Pplus}} \\[5pt]
+$\omega_R$ & Real part of quasi-bound eigenfrequency $\omega$ & \cref{sec:setup} & \hyperref[nt:omRI]{p.~\pageref*{nt:omRI}} \\[5pt]
+$\omega_I$ & Imaginary superradiant growth rate of mode amplitude & \cref{sec:setup} & \hyperref[nt:omRI]{p.~\pageref*{nt:omRI}} \\[5pt]
+$n_r$ & Radial node number ($n_r \in \N_0$) & \cref{sec:setup} & \hyperref[nt:nr]{p.~\pageref*{nt:nr}} \\[5pt]
+$\ell$ & Orbital angular-momentum multipole ($\ell \ge 1$) & \cref{sec:setup} & \hyperref[nt:ell]{p.~\pageref*{nt:ell}} \\[5pt]
+$m$ & Azimuthal quantum number ($1 \le m \le \ell$) & \cref{sec:setup} & \hyperref[nt:maz]{p.~\pageref*{nt:maz}} \\[5pt]
+$\bar{n}$ & Principal hydrogenic quantum number $n_r + \ell + 1$ & \cref{sec:setup} & \hyperref[nt:nbar]{p.~\pageref*{nt:nbar}} \\[5pt]
+$\Gamma_{\SR}$ & Superradiant cloud energy growth rate $2\omega_I$ & \cref{sec:detweiler} & \hyperref[nt:GamSR]{p.~\pageref*{nt:GamSR}} \\[5pt]
+$C_{n_r\ell}$ & Multipolar Detweiler superradiance prefactor & \cref{sec:detweiler} & \hyperref[eq:C_nr_ell]{Eq.~(\ref*{eq:C_nr_ell})} \\[5pt]
+$\omega_{I,n_r\ell m}^{\Det}$ & Matched-asymptotic Detweiler imaginary mode frequency & \cref{sec:detweiler} & \hyperref[eq:detweiler_rate]{Eq.~(\ref*{eq:detweiler_rate})} \\[5pt]
+$x$ & Rescaled horizon-coupling parameter $2r_+\mu$ (\Cref{sec:detweiler}) & \cref{sec:detweiler} & \hyperref[nt:xvar]{p.~\pageref*{nt:xvar}} \\[5pt]
+$Q_\chi(x)$ & Exact $2p$ Detweiler polynomial $x^9(\chi-x)(1-2\chi x+x^2)$ & \cref{sec:detweiler} & \hyperref[eq:Q_chi_def]{Eq.~(\ref*{eq:Q_chi_def})} \\[5pt]
+$x_{\max}(\chi)$ & Unique global maximizer of $Q_\chi(x)$ on $(0,\chi)$ & \cref{sec:detweiler} & \hyperref[nt:xmax]{p.~\pageref*{nt:xmax}} \\[5pt]
+$u_{\max}(\chi)$ & Normalized peak position $x_{\max}(\chi)/\chi \in (\frac{3}{4},\frac{9}{10})$ & \cref{sec:detweiler} & \hyperref[nt:umax]{p.~\pageref*{nt:umax}} \\[5pt]
+$\Phi(u)$ & Strictly increasing rational peak function in~\eqref{eq:Phi_u_eq} & \cref{sec:detweiler} & \hyperref[eq:Phi_u_eq]{Eq.~(\ref*{eq:Phi_u_eq})} \\[5pt]
+$x$ & Final-to-initial black-hole mass ratio $M_f/M_i$ (\Cref{sec:trajectory}) & \cref{sec:trajectory} & \hyperref[nt:xratio]{p.~\pageref*{nt:xratio}} \\[5pt]
+$\kappa_i$ & Initial extremality parameter $\sqrt{1-\chi_i^2}$ & \cref{sec:trajectory} & \hyperref[nt:kappai]{p.~\pageref*{nt:kappai}} \\[5pt]
+$\alpha_i$ & Initial gravitational coupling $M_i\mu$ & \cref{sec:trajectory} & \hyperref[nt:alphai]{p.~\pageref*{nt:alphai}} \\[5pt]
+$p_{\max}(\chi_i)$ & Upper trajectory coupling boundary $\chi_i/(1+\kappa_i)$ & \cref{sec:trajectory} & \hyperref[nt:pmax]{p.~\pageref*{nt:pmax}} \\[5pt]
+$f_c$ & Extracted boson-cloud mass fraction $1 - M_f/M_i$ & \cref{sec:trajectory} & \hyperref[nt:fc]{p.~\pageref*{nt:fc}} \\[5pt]
+$p$ & Trajectory coupling parameter $2\alpha_i/m$ & \cref{sec:trajectory} & \hyperref[nt:pq]{p.~\pageref*{nt:pq}} \\[5pt]
+$q$ & Trajectory energy-conservation parameter $1 - \alpha_i\chi_i/m$ & \cref{sec:trajectory} & \hyperref[nt:pq]{p.~\pageref*{nt:pq}} \\[5pt]
+$M_{\irr}$ & Christodoulou irreducible mass $M\sqrt{(1+\sqrt{1-\chi^2})/2}$ & \cref{sec:trajectory} & \hyperref[nt:Mirr]{p.~\pageref*{nt:Mirr}} \\[5pt]
+$s$ & Unique real root of $s^3 - s - 2 = 0$ (Cardano constant) & \cref{sec:trajectory} & \hyperref[nt:scard]{p.~\pageref*{nt:scard}} \\[5pt]
+$f_c^{\max}$ & Exact Cardano ceiling $(s-1)(2-s)/(3s-2)$ in the $\omega=\mu$ test-cloud limit & \cref{sec:trajectory} & \hyperref[eq:cardano_max]{Eq.~(\ref*{eq:cardano_max})} \\[5pt]
+$\psi_{211}$ & Normalized hydrogenic $2p$ cloud wavefunction & \cref{sec:gw} & \hyperref[nt:psi211]{p.~\pageref*{nt:psi211}} \\[5pt]
+$\hat{T}_{ij}(\mathbf{k})$ & Spatial Fourier transform of oscillating cloud stress tensor & \cref{sec:gw} & \hyperref[eq:PGW_retarded]{Eq.~(\ref*{eq:PGW_retarded})} \\[5pt]
+$\boldsymbol{\epsilon}$ & Complex circular polarization vector $(1,i,0)$ & \cref{sec:gw} & \hyperref[nt:epsvec]{p.~\pageref*{nt:epsvec}} \\[5pt]
+$F_\lambda(\mathbf{k})$ & Transverse-traceless retarded Fourier GW amplitude & \cref{sec:gw} & \hyperref[nt:Flam]{p.~\pageref*{nt:Flam}} \\[5pt]
+$K$ & Dimensionless GW wavenumber $|\mathbf{k}|a_0 = 2/\alpha$ & \cref{sec:gw} & \hyperref[nt:Kwave]{p.~\pageref*{nt:Kwave}} \\[5pt]
+$s_k$ & Squared dimensionless wavenumber $K^2 = 4/\alpha^2$ & \cref{sec:gw} & \hyperref[nt:Kwave]{p.~\pageref*{nt:Kwave}} \\[5pt]
+$I_0(s_k)$ & Zeroth radial Fourier integral of $e^{-r}$ in $2p$ GW amplitude & \cref{sec:gw} & \hyperref[eq:I012_def]{Eq.~(\ref*{eq:I012_def})} \\[5pt]
+$I_1(s_k)$ & First radial Fourier integral of $r^{-1}e^{-r}$ in $2p$ GW amplitude & \cref{sec:gw} & \hyperref[eq:I012_def]{Eq.~(\ref*{eq:I012_def})} \\[5pt]
+$I_2(s_k)$ & Second radial Fourier integral of $r^{-2}e^{-r}$ in $2p$ GW amplitude & \cref{sec:gw} & \hyperref[eq:I012_def]{Eq.~(\ref*{eq:I012_def})} \\[5pt]
+$P_{\GW}^{\flatsp}$ & Flat-space spatial-gradient TT retarded integral~\eqref{eq:PGW_flat_exact} & \cref{sec:gw} & \hyperref[eq:PGW_flat_exact]{Eq.~(\ref*{eq:PGW_flat_exact})} \\[5pt]
+$\mathcal{C}_{211}^{\Schw}$ & Brito--Cardoso--Pani Schwarzschild RWZ $\alpha^{14}$ GW prefactor & \cref{sec:gw} & \hyperref[nt:Cschw]{p.~\pageref*{nt:Cschw}} \\[5pt]
+$y(t)$ & Instantaneous cloud-to-BH mass ratio $M_c(t)/M$ & \cref{sec:gw} & \hyperref[nt:yfrac]{p.~\pageref*{nt:yfrac}} \\[5pt]
+$\gamma_{\GW}$ & Gravitational-wave depletion rate $P_{\GW}/(M y^2)$ & \cref{sec:gw} & \hyperref[nt:gamGW]{p.~\pageref*{nt:gamGW}} \\[5pt]
+$\tau_{\GW}$ & Hyperbolic post-saturation GW decay timescale $(\gamma_{\GW}y_{\max})^{-1}$ & \cref{sec:gw} & \hyperref[nt:tauGW]{p.~\pageref*{nt:tauGW}} \\[5pt]
+$\dot{f}_{\GW}$ & Positive self-gravity continuous-GW frequency drift & \cref{sec:gw} & \hyperref[eq:hyp_decay_fdot]{Eq.~(\ref*{eq:hyp_decay_fdot})} \\[5pt]
+$f_a$ & Axion decay constant governing quartic self-interaction & \cref{sec:bosenova} & \hyperref[nt:fa]{p.~\pageref*{nt:fa}} \\[5pt]
+$M_{\Pl}$ & Planck mass $G^{-1/2}$ ($\approx 1.221\times 10^{19}\,\mathrm{GeV}$) & \cref{sec:bosenova} & \hyperref[nt:MPl]{p.~\pageref*{nt:MPl}} \\[5pt]
+$R$ & Variational radial scale parameter of $\psi_R$ & \cref{sec:bosenova} & \hyperref[nt:Rvar]{p.~\pageref*{nt:Rvar}} \\[5pt]
+$\psi_R(\mathbf{r})$ & Rescaled $2p$ variational cloud wavefunction & \cref{sec:bosenova} & \hyperref[nt:psiR]{p.~\pageref*{nt:psiR}} \\[5pt]
+$A$ & Kinetic variational coefficient $1/(8\mu)$ in $\mathcal{E}(R)$ & \cref{sec:bosenova} & \hyperref[eq:E_var_R]{Eq.~(\ref*{eq:E_var_R})} \\[5pt]
+$B$ & Gravitational-plus-self-gravity coefficient in $\mathcal{E}(R)$ & \cref{sec:bosenova} & \hyperref[eq:E_var_R]{Eq.~(\ref*{eq:E_var_R})} \\[5pt]
+$C_{\mathrm{int}}$ & Quartic self-interaction coefficient in $\mathcal{E}(R)$ & \cref{sec:bosenova} & \hyperref[eq:E_var_R]{Eq.~(\ref*{eq:E_var_R})} \\[5pt]
+$y_{\BN}$ & Variational Bosenova critical cloud-to-BH mass ratio $M_c^{\BN}/M$ & \cref{sec:bosenova} & \hyperref[nt:McBN]{p.~\pageref*{nt:McBN}} \\[5pt]
+$I_{\sg}$ & Exact rational $2p$ Coulomb self-gravity integral $237/1280$ & \cref{sec:bosenova} & \hyperref[eq:Isg_I4_exact]{Eq.~(\ref*{eq:Isg_I4_exact})} \\[5pt]
+$I_4$ & Exact $2p$ quartic overlap integral $3/(1024\pi)$ & \cref{sec:bosenova} & \hyperref[eq:Isg_I4_exact]{Eq.~(\ref*{eq:Isg_I4_exact})} \\[5pt]
+$\mathcal{E}(R)$ & Variational Gross--Pitaevskii energy per boson & \cref{sec:bosenova} & \hyperref[eq:E_var_R]{Eq.~(\ref*{eq:E_var_R})} \\[5pt]
+$R_{\BN}$ & Critical Bosenova saddle-node collapse radius & \cref{sec:bosenova} & \hyperref[eq:R_BN_exact]{Eq.~(\ref*{eq:R_BN_exact})} \\[5pt]
+$M_c^{\BN}$ & Variational Bosenova critical cloud mass & \cref{sec:bosenova} & \hyperref[nt:McBN]{p.~\pageref*{nt:McBN}} \\[5pt]
+$K_{\BN}$ & Bare Bosenova parameter $\frac{1024\pi}{9}f_a^2/(M_{\Pl}^2\alpha^2)$ & \cref{sec:bosenova} & \hyperref[eq:Mc_BN_exact]{Eq.~(\ref*{eq:Mc_BN_exact})} \\[5pt]
+$\tau_{\BH}$ & Astrophysical black-hole age or accretion timescale & \cref{sec:regge} & \hyperref[nt:tauBH]{p.~\pageref*{nt:tauBH}} \\[5pt]
+$N_e$ & Required superradiant energy $e$-folding number ($\approx 180$) & \cref{sec:regge} & \hyperref[nt:Ne]{p.~\pageref*{nt:Ne}} \\[5pt]
+$\chi_{\crit}$ & Critical Regge-plane spin exclusion boundary & \cref{sec:regge} & \hyperref[nt:chicrit]{p.~\pageref*{nt:chicrit}} \\[5pt]
+$D_\alpha(\chi)$ & Superradiance excess factor $m\chi - 2(1+\kappa)\alpha$ & \cref{sec:regge} & \hyperref[nt:Dalpha]{p.~\pageref*{nt:Dalpha}} \\[5pt]
+$h(\chi)$ & Auxiliary $2p$ monotonicity factor $D_\alpha(\kappa^2+D_\alpha^2)$ & \cref{sec:regge} & \hyperref[nt:haux]{p.~\pageref*{nt:haux}} \\[5pt]
+$d_L$ & Luminosity distance to the boson-cloud host black hole & \cref{sec:regge} & \hyperref[nt:dL]{p.~\pageref*{nt:dL}} \\[5pt]
+$h_0$ & Continuous gravitational-wave strain amplitude & \cref{sec:regge} & \hyperref[eq:h0_exact]{Eq.~(\ref*{eq:h0_exact})} \\
+\end{longtable}
+}
+
+\end{document}

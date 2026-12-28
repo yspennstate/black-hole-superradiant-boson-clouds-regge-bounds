@@ -1,0 +1,70 @@
+{
+  "has_flint_arb": true,
+  "runtime_seconds": 3.55,
+  "module1_detweiler_leaver": {
+    "arb_qprime_err": 1.0062410674628037e-73,
+    "arb_extremal_peak_err": 5.5232516957671255e-76,
+    "arb_mono_err": 1.6657877105822227e-74,
+    "extremal_det_peak_wi": 4.773755790665746e-08,
+    "leaver_chi09_a010_rel_err_vs_det": 0.04846255814751968,
+    "leaver_chi099_peak_alpha": 0.42,
+    "leaver_chi099_peak_wi": 1.5038505806770097e-07,
+    "leaver_schw_2p_c4_empirical": 0.1333255319428646,
+    "c4_expected_17_128": 0.1328125,
+    "c4_alt_9_128": 0.0703125
+  },
+  "module2_kerr_trajectory": {
+    "arb_traj_err": 2.7042764914925946e-75,
+    "arb_mirr_id_err": 7.500325612001903e-75,
+    "min_mirr_gain": 0.0046562182606030775,
+    "arb_cardano_err": 1.7333095799676508e-74,
+    "s_cardano": 1.5213797068045676,
+    "alpha_i_opt_m1": 0.2393101465977162,
+    "fc_max_exact": 0.09732034668099017
+  },
+  "module3_retarded_gw": {
+    "arb_cancel_err": 7.295835227876351e-76,
+    "arb_i2pp_err": 1.2226215712357698e-67,
+    "rel_flat_asymp_a1e8": 1.6976527191084884e-08,
+    "C_flat_exact": 0.00013553839051788974,
+    "C_schw_211": 0.024862258663619973,
+    "err_2d_quad_K4": 5.068853709728033e-13,
+    "ode_peak_fc": 0.06244779193127685,
+    "thm3_pred_fc": 0.06287900438622052,
+    "hyperbolic_decay_max_rel_err": 3.6251800988859747e-10
+  },
+  "module4_bosenova": {
+    "arb_Isg_err": 1.713610403731682e-72,
+    "arb_I4_err": 1.1864785443283751e-73,
+    "arb_bosenova_err": 7.361673416006013e-76,
+    "I_sg_exact": 0.18515625,
+    "I_4_exact": 0.0009325484946790742,
+    "bosenova_leading_const": 357.4434308084387
+  },
+  "module5_regge_exclusion": {
+    "cyg_x1_2p_eV": [
+      1.5975210898733962e-13,
+      2.7344771400966187e-12
+    ],
+    "cyg_x1_3d_eV": [
+      7.582744582993504e-13,
+      5.468954099891412e-12
+    ],
+    "grs1915_2p_eV": [
+      2.5754817128487454e-13,
+      4.404254062093614e-12
+    ],
+    "ngc1365_2p_eV": [
+      4.846653143378918e-18,
+      2.60686845642626e-17
+    ],
+    "m87_2p_salpeter_eV": [
+      4.6438741129077284e-21,
+      6.286446804858087e-21
+    ],
+    "m87_2p_1gyr_eV": [
+      2.867343571502146e-21,
+      6.437382957576654e-21
+    ]
+  }
+}
